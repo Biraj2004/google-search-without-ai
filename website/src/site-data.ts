@@ -7,19 +7,19 @@ export const siteUrl = "https://biraj2004.github.io/google-search-without-ai/";
 
 export const pages = {
   "/": {
-    title: "Search AI Suggestion Off | Browser extension",
+    title: "Hide Google AI Overviews | Search AI Suggestion Off",
     description:
-      "Hide AI Overviews on Google All results with one toolbar click. Explore the extension, its privacy practices and installation guide.",
+      "Hide matching AI Overviews on Google Search's All results tab. Keep AI Mode and other tabs available with Chrome, Chromium and Firefox desktop builds.",
   },
   "/guide/": {
-    title: "Installation and usage | Search AI Suggestion Off",
+    title: "Google AI Overview Extension Setup | Search AI Suggestion Off",
     description:
-      "Learn how to install Search AI Suggestion Off, use its toolbar toggle and keep Google AI Mode available.",
+      "Install the open-source extension in Chrome, Chromium browsers or Firefox desktop. Follow the ZIP setup steps and control hiding from the toolbar.",
   },
   "/faq/": {
-    title: "Frequently asked questions | Search AI Suggestion Off",
+    title: "Google AI Overviews FAQ | Search AI Suggestion Off",
     description:
-      "Answers about AI Mode, supported browsers, local settings, Google layouts and Search AI Suggestion Off privacy.",
+      "Answers about hiding AI Overviews, AI Mode, supported browsers and domains, installation, and the extension's local-only privacy.",
   },
   "/privacy/": {
     title: "Privacy | Search AI Suggestion Off",
@@ -71,6 +71,16 @@ export const questions = [
     question: "Why is an overview sometimes still visible?",
     answer:
       "Google changes layouts and varies results by region and query. The extension leaves unfamiliar layouts visible. Report the browser version, domain and language with a screenshot that omits personal information.",
+  },
+  {
+    question: "How do I install Search AI Suggestion Off?",
+    answer:
+      "Download the Chromium or Firefox desktop ZIP from GitHub Releases, extract it, then follow the matching steps in the installation guide. Store listings are not published yet.",
+  },
+  {
+    question: "Is Search AI Suggestion Off free and open source?",
+    answer:
+      "Yes. It is open source under the MIT license. Download the Chromium or Firefox desktop package from GitHub Releases.",
   },
 ];
 

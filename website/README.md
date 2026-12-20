@@ -32,6 +32,6 @@ The repository uses three workflows: continuous integration validates the extens
 
 ## Content and artwork
 
-Edit page content in `src/App.tsx`, metadata and FAQ answers in `src/site-data.ts`, and styles in `src/styles.css`. The build generates canonical links, structured data, a sitemap, robots.txt, llms.txt and license notices for bundled packages.
+Edit page content in `src/App.tsx`, metadata and FAQ answers in `src/site-data.ts`, and styles in `src/styles.css`. The build generates canonical links, structured data, a sitemap, robots.txt, llms.txt and license notices for bundled packages. Keep FAQ structured data and the AI-readable `llms.txt` aligned with the visible product behavior and privacy documentation.
 
 Original artwork lives in `assets/`. Run `npm run assets:generate` from the repository root to regenerate the PNG icons and Chrome promotional artwork.

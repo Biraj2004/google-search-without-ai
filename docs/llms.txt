@@ -1,11 +1,24 @@
 # Search AI Suggestion Off
 
-> A browser extension that hides matching AI Overviews on Google All results and leaves AI Mode available.
+> Search AI Suggestion Off is an open-source browser extension that hides matching AI Overviews on Google Search's All results tab. AI Mode and other search tabs remain available.
 
-## Documentation
+## Quick facts
 
-- [Installation and usage | Search AI Suggestion Off](https://biraj2004.github.io/google-search-without-ai/guide/)
-- [Frequently asked questions | Search AI Suggestion Off](https://biraj2004.github.io/google-search-without-ai/faq/)
-- [Privacy | Search AI Suggestion Off](https://biraj2004.github.io/google-search-without-ai/privacy/)
-- [Terms of use | Search AI Suggestion Off](https://biraj2004.github.io/google-search-without-ai/terms/)
-- [Credits and license | Search AI Suggestion Off](https://biraj2004.github.io/google-search-without-ai/credits/)
+- **What it does:** Hides matching AI Overview sections on supported Google Search All results pages. It does not remove ordinary results.
+- **Toggle:** The extension starts enabled. Use its toolbar button to turn hiding off or on.
+- **Supported domains:** google.com and google.co.in. Other domains and languages have not been verified.
+- **Browsers:** Chrome and Chromium-compatible desktop browsers, plus Firefox desktop. Separate packages are provided for Chromium and Firefox.
+- **Privacy:** Search URL and page structure are checked locally. The extension stores only the ON/OFF setting and makes no network requests.
+- **Limitations:** Google can change its page layouts. Unrecognized layouts are left visible.
+- **License:** MIT.
+
+## Official links
+
+- [Homepage](https://biraj2004.github.io/google-search-without-ai/)
+- [Installation and usage](https://biraj2004.github.io/google-search-without-ai/guide/)
+- [Frequently asked questions](https://biraj2004.github.io/google-search-without-ai/faq/)
+- [Privacy](https://biraj2004.github.io/google-search-without-ai/privacy/)
+- [Terms of use](https://biraj2004.github.io/google-search-without-ai/terms/)
+- [Credits and license](https://biraj2004.github.io/google-search-without-ai/credits/)
+- [Source code](https://github.com/Biraj2004/google-search-without-ai)
+- [Browser package releases](https://github.com/Biraj2004/google-search-without-ai/releases)

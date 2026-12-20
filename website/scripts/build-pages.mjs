@@ -3,9 +3,11 @@ import { resolve, join, relative, sep } from "node:path";
 import { readdir } from "node:fs/promises";
 import {
   render,
+  brand,
   pages,
   pagePaths,
   questions,
+  repository,
   siteUrl,
 } from "../.ssr/entry-server.js";
 
@@ -27,15 +29,25 @@ const structured = (path) => ({
       : path === "/"
         ? "SoftwareApplication"
         : "WebPage",
-  name: pages[path].title,
+  name: path === "/" ? brand : pages[path].title,
   description: pages[path].description,
   url: urlFor(path),
   ...(path === "/"
     ? {
         applicationCategory: "BrowserApplication",
-        operatingSystem: "Chrome, Chromium, Firefox",
+        operatingSystem: ["Chrome", "Chromium", "Firefox desktop"],
         license: "https://opensource.org/license/mit/",
         author: { "@type": "Person", name: "Biraj Sarkar" },
+        sameAs: repository,
+        downloadUrl: `${repository}/releases`,
+        softwareRequirements:
+          "Chrome or a Chromium-compatible desktop browser, or Firefox desktop. Google Search on google.com or google.co.in.",
+        featureList: [
+          "Hide matching AI Overviews on supported Google Search All results",
+          "Keep AI Mode and other search tabs available",
+          "Toggle hiding on or off from the browser toolbar",
+          "Store only the ON/OFF preference locally",
+        ],
       }
     : {}),
   ...(path === "/faq/"
@@ -61,11 +73,16 @@ for (const path of pagePaths) {
     <meta name="description" content="${escape(page.description)}" />
     <link rel="canonical" href="${urlFor(path)}" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="${escape(brand)}" />
     <meta property="og:title" content="${escape(page.title)}" />
     <meta property="og:description" content="${escape(page.description)}" />
     <meta property="og:url" content="${urlFor(path)}" />
     <meta property="og:image" content="${new URL("social.png", siteUrl).href}" />
+    <meta property="og:image:alt" content="Search AI Suggestion Off browser extension" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escape(page.title)}" />
+    <meta name="twitter:description" content="${escape(page.description)}" />
+    <meta name="twitter:image" content="${new URL("social.png", siteUrl).href}" />
     <script type="application/ld+json">${JSON.stringify(structured(path)).replaceAll("<", "\\u003c")}</script>`;
   const html = template
     .replace(/<title>[^<]*<\/title>/, "")
@@ -87,10 +104,31 @@ await writeFile(
 );
 await writeFile(
   join(output, "llms.txt"),
-  `# Search AI Suggestion Off\n\n> A browser extension that hides matching AI Overviews on Google All results and leaves AI Mode available.\n\n## Documentation\n\n${pagePaths
-    .filter((path) => path !== "/")
-    .map((path) => `- [${pages[path].title}](${urlFor(path)})`)
-    .join("\n")}\n`,
+  `# ${brand}
+
+> ${brand} is an open-source browser extension that hides matching AI Overviews on Google Search's All results tab. AI Mode and other search tabs remain available.
+
+## Quick facts
+
+- **What it does:** Hides matching AI Overview sections on supported Google Search All results pages. It does not remove ordinary results.
+- **Toggle:** The extension starts enabled. Use its toolbar button to turn hiding off or on.
+- **Supported domains:** google.com and google.co.in. Other domains and languages have not been verified.
+- **Browsers:** Chrome and Chromium-compatible desktop browsers, plus Firefox desktop. Separate packages are provided for Chromium and Firefox.
+- **Privacy:** Search URL and page structure are checked locally. The extension stores only the ON/OFF setting and makes no network requests.
+- **Limitations:** Google can change its page layouts. Unrecognized layouts are left visible.
+- **License:** MIT.
+
+## Official links
+
+- [Homepage](${urlFor("/")})
+- [Installation and usage](${urlFor("/guide/")})
+- [Frequently asked questions](${urlFor("/faq/")})
+- [Privacy](${urlFor("/privacy/")})
+- [Terms of use](${urlFor("/terms/")})
+- [Credits and license](${urlFor("/credits/")})
+- [Source code](${repository})
+- [Browser package releases](${repository}/releases)
+`,
 );
 await writeFile(join(output, ".nojekyll"), "");
 

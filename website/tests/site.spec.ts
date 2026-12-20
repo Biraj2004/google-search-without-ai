@@ -211,15 +211,83 @@ test("documentation is available without JavaScript and has page metadata", asyn
       "content",
       /.+/,
     );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      /.+/,
+    );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       /^https:\/\/biraj2004\.github\.io\//,
     );
+    const schema = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluate((element) => JSON.parse(element.textContent ?? "{}"));
+    expect(schema.url).toBe(
+      await page.locator('link[rel="canonical"]').getAttribute("href"),
+    );
+    expect(schema.name).toBeTruthy();
     const external = page.locator('a[href^="https://"]');
     for (const link of await external.all())
       await expect(link).toHaveAttribute("target", "_blank");
   }
   await context.close();
+});
+
+test("homepage and FAQ expose accurate product and answer structured data", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await expect(page).toHaveTitle(
+    "Hide Google AI Overviews | Search AI Suggestion Off",
+  );
+  const product = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluate((element) => JSON.parse(element.textContent ?? "{}"));
+  expect(product["@type"]).toBe("SoftwareApplication");
+  expect(product.name).toBe("Search AI Suggestion Off");
+  expect(product.downloadUrl).toBe(
+    "https://github.com/Biraj2004/google-search-without-ai/releases",
+  );
+  expect(product.featureList).toContain(
+    "Keep AI Mode and other search tabs available",
+  );
+
+  await page.goto("faq/");
+  const faq = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluate((element) => JSON.parse(element.textContent ?? "{}"));
+  expect(faq["@type"]).toBe("FAQPage");
+  const visibleQuestions = await page
+    .locator(".questions summary")
+    .allTextContents();
+  expect(faq.mainEntity.map(({ name }: { name: string }) => name)).toEqual(
+    visibleQuestions.map((question) => question.trim()),
+  );
+});
+
+test("crawl and AI discovery files point to the canonical site", async ({
+  request,
+}) => {
+  const robots = await request.get("robots.txt");
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain(
+    "Sitemap: https://biraj2004.github.io/google-search-without-ai/sitemap.xml",
+  );
+
+  const sitemap = await request.get("sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain(
+    "https://biraj2004.github.io/google-search-without-ai/faq/",
+  );
+
+  const llms = await request.get("llms.txt");
+  expect(llms.ok()).toBeTruthy();
+  const summary = await llms.text();
+  expect(summary).toContain("google.com and google.co.in");
+  expect(summary).toContain("makes no network requests");
+  expect(summary).toContain(
+    "https://github.com/Biraj2004/google-search-without-ai/releases",
+  );
 });
 
 test("site requests only its own files", async ({ page }) => {
