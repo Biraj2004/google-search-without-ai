@@ -58,7 +58,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), the [development guide](guide/developmen
 
 Code changes pushed to the default branch trigger the release workflow. It validates the extension and prepares version-tagged Chromium and Firefox ZIPs with release notes. Documentation-only changes do not trigger an extension release.
 
-The [v1.0.3 release](https://github.com/Biraj2004/google-search-without-ai/releases/tag/v1.0.3) was published manually after the [automated tag push returned HTTP 403](https://github.com/Biraj2004/google-search-without-ai/actions/runs/50640609663). See the [release guide](guide/development.md#release) for the current status.
+The [v1.0.4 release](https://github.com/Biraj2004/google-search-without-ai/releases/tag/v1.0.4) was published manually after the [automated tag push returned HTTP 403](https://github.com/Biraj2004/google-search-without-ai/actions/runs/50641670392). See the [release guide](guide/development.md#release) for the current status.
 
 ## License and credits
 
