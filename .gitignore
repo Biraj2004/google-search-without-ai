@@ -17,3 +17,4 @@ website/.ssr/
 website/dist/
 website/test-results/
 website/playwright-report/
+*extension/
