@@ -1,6 +1,7 @@
 node_modules
 dist
 artifacts
+extension
 coverage
 package-lock.json
 *.png

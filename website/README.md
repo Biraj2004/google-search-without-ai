@@ -30,6 +30,8 @@ Configure GitHub Pages to serve the default branch's `/docs` directory. The proj
 
 The repository uses three workflows. GitHub Pages publishes the committed `docs/` output, the extension release workflow builds the browser packages, and continuous integration checks both the extension and website. GitHub Pages may display several jobs for its automated workflow. Markdown-only changes do not run extension releases.
 
+The native Pages workflow displays its build, deploy and build-status reporting jobs separately in commit checks. They belong to the same Pages deployment workflow.
+
 ## Content and artwork
 
 Edit page content in `src/App.tsx`, metadata and FAQ answers in `src/site-data.ts`, and styles in `src/styles.css`. The build generates canonical links, structured data, a sitemap, robots.txt, llms.txt and license notices for bundled packages.

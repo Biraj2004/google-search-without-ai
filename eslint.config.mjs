@@ -7,6 +7,7 @@ export default [
       "node_modules/**",
       "dist/**",
       "artifacts/**",
+      "extension/**",
       "coverage/**",
       "docs/**",
       "website/.ssr/**",
