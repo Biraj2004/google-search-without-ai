@@ -5,7 +5,7 @@
 
 ## What it does
 
-Google Search AI Suggestion Off hides matching AI Overview containers on supported Google All results. AI Mode and other search tabs remain available. The extension starts ON. Click its toolbar icon to switch OFF and click again to switch ON. The grey icon and OFF badge show the disabled state.
+Google Search AI Suggestion Off hides matching AI Overview cards and their “Ask anything” follow-up prompt on supported Google All results. The AI Mode tab and other search tabs remain available. The extension starts ON. Click its toolbar icon to switch OFF and click again to switch ON. The grey icon and OFF badge show the disabled state.
 
 The extension keeps matching elements in the page so they can be restored. It leaves unfamiliar layouts visible.
 

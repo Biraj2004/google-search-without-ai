@@ -44,6 +44,7 @@ const structured = (path) => ({
           "Chrome or a Chromium-compatible desktop browser, or Firefox desktop. Google Search on google.com or google.co.in.",
         featureList: [
           "Hide matching AI Overviews on supported Google Search All results",
+          "Hide the labelled Ask anything follow-up prompt on All results",
           "Keep AI Mode and other search tabs available",
           "Toggle hiding on or off from the browser toolbar",
           "Store only the ON/OFF preference locally",
@@ -106,11 +107,11 @@ await writeFile(
   join(output, "llms.txt"),
   `# ${brand}
 
-> ${brand} is an open-source browser extension that hides matching AI Overviews on Google Search's All results tab. AI Mode and other search tabs remain available.
+> ${brand} is an open-source browser extension that hides matching AI Overviews and their labelled Ask anything follow-up prompts on Google Search's All results tab. The AI Mode tab and other search tabs remain available.
 
 ## Quick facts
 
-- **What it does:** Hides matching AI Overview sections on supported Google Search All results pages. It does not remove ordinary results.
+- **What it does:** Hides matching AI Overview cards and their labelled Ask anything follow-up prompts on supported Google Search All results pages. It does not remove ordinary results.
 - **Toggle:** The extension starts enabled. Use its toolbar button to turn hiding off or on.
 - **Supported domains:** google.com and google.co.in. Other domains and languages have not been verified.
 - **Browsers:** Chrome and Chromium-compatible desktop browsers, plus Firefox desktop. Separate packages are provided for Chromium and Firefox.

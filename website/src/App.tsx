@@ -299,7 +299,10 @@ function Home() {
           </li>
           <li>
             <strong>Keep AI Mode available</strong>
-            <p>AI Mode, Images, News and Videos remain untouched.</p>
+            <p>
+              The AI Mode tab and regular Images, News and Videos results remain
+              available.
+            </p>
           </li>
         </ol>
       </section>

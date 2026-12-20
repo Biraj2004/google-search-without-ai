@@ -79,6 +79,66 @@ describe("overview detection and reversal", () => {
       '<main id="search"><section data-dvz-sf="aio"><h2>AI Overview</h2><p>Overview text</p></section></main>';
     expect(findOverviews(document)).toHaveLength(1);
   });
+  it("collapses an empty overview shell and its show-more control", () => {
+    document.body.innerHTML = `
+      <main id="main">
+        <div id="overview-shell" style="min-height: 480px">
+          <article class="MjjYud">
+            <section data-dvz-sf="aio"><h2>AI Overview</h2><p>Overview</p></section>
+          </article>
+          <button>Show more</button>
+        </div>
+        <section id="videos"><h2>Videos</h2><a href="/video">A video</a></section>
+      </main>`;
+    const found = findOverviews(document);
+    expect(found).toContain(document.querySelector("#overview-shell"));
+    expect(found).not.toContain(document.querySelector("#videos"));
+  });
+  it("preserves independent results inside an overview shell", () => {
+    document.body.innerHTML = `
+      <main id="main">
+        <div id="overview-shell">
+          <article class="MjjYud">
+            <section data-dvz-sf="aio"><h2>AI Overview</h2><p>Overview</p></section>
+          </article>
+          <button>Show more</button>
+          <search-widget id="separate-result"></search-widget>
+        </div>
+      </main>`;
+    const widget = document.querySelector("#separate-result");
+    if (widget)
+      widget.attachShadow({ mode: "open" }).innerHTML =
+        "<a>A separate result</a>";
+    expect(findOverviews(document)).not.toContain(
+      document.querySelector("#overview-shell"),
+    );
+  });
+  it("hides the Ask anything prompt card but leaves other results and AI Mode", () => {
+    document.body.innerHTML = `
+      <nav>
+        <a href="/search?q=plants&udm=50">AI Mode</a>
+        <textarea aria-label="Ask anything"></textarea>
+      </nav>
+      <main id="main">
+        <article id="ask-card" class="MjjYud">
+          <form><textarea aria-label="Ask anything"></textarea></form>
+        </article>
+        <article id="videos" class="MjjYud"><h2>Videos</h2></article>
+      </main>`;
+    const found = findOverviews(document);
+    expect(found).toContain(document.querySelector("#ask-card"));
+    expect(found).not.toContain(document.querySelector("#videos"));
+    expect(found).not.toContain(document.querySelector("nav"));
+    ensureStyle(document);
+    hide(found);
+    expect(document.querySelector("#ask-card")?.hasAttribute(MARKER)).toBe(
+      true,
+    );
+    unhide(document);
+    expect(document.querySelector("#ask-card")?.hasAttribute(MARKER)).toBe(
+      false,
+    );
+  });
   it("fails open without the matching heading", () => {
     fixture("plain");
     expect(findOverviews(document)).toHaveLength(0);

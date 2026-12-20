@@ -2,7 +2,7 @@
 
 ## Why is AI Mode available?
 
-The extension changes only matching overview containers on All results. You can still open AI Mode and chat there.
+The extension hides matching AI Overview cards and their labelled “Ask anything” follow-up prompt on All results. The AI Mode tab itself remains available; other search tabs are unaffected.
 
 ## Why reload?
 

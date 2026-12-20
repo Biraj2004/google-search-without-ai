@@ -63,6 +63,58 @@ test("built Chromium extension hides only All and remembers its state", async ()
     });
     await expect(nestedOverview).toBeHidden();
     await expect(page.locator("#web-results")).toBeVisible();
+    const overviewShell = page.locator("#overview-shell");
+    await page.evaluate(() => {
+      const shell = document.createElement("div");
+      shell.id = "overview-shell";
+      shell.style.minHeight = "480px";
+      shell.innerHTML =
+        '<article class="MjjYud"><section data-dvz-sf="aio"><h2>AI Overview</h2><p>Overview text</p></section></article><button>Show more</button>';
+      document.querySelector("#main")?.append(shell);
+    });
+    await expect(overviewShell).toBeHidden();
+    const askShell = page.locator("#ask-shell");
+    await page.evaluate(() => {
+      const shell = document.createElement("div");
+      shell.id = "ask-shell";
+      shell.style.minHeight = "200px";
+      shell.innerHTML =
+        "<article class='MjjYud'><form><textarea></textarea></form></article>";
+      document.querySelector("#main")?.append(shell);
+    });
+    await expect(askShell).toBeVisible();
+    await page.locator("#ask-shell textarea").evaluate(
+      (element) =>
+        new Promise<void>((resolve) => {
+          setTimeout(() => {
+            element.setAttribute("aria-label", "Ask anything");
+            resolve();
+          }, 100);
+        }),
+    );
+    await expect(askShell).toBeHidden();
+    await worker.evaluate(() =>
+      (globalThis as unknown as ChromeWorker).chrome.storage.local.set({
+        enabled: false,
+      }),
+    );
+    await expect(askShell).toBeVisible();
+    await expect(overviewShell).toBeVisible();
+    await worker.evaluate(() =>
+      (globalThis as unknown as ChromeWorker).chrome.storage.local.set({
+        enabled: true,
+      }),
+    );
+    await expect(askShell).toBeHidden();
+    await expect(overviewShell).toBeHidden();
+    await page.evaluate(() =>
+      history.pushState(null, "", "/search?q=plants&udm=50"),
+    );
+    await expect(askShell).toBeVisible();
+    await page.evaluate(() => history.pushState(null, "", "/search?q=plants"));
+    await expect(askShell).toBeHidden();
+    await expect(page.getByRole("link", { name: "AI Mode" })).toBeVisible();
+    await expect(page.locator("#web-results")).toBeVisible();
     // Google can replace the entire results wrapper during navigation.
     await page.evaluate(() => {
       const wrapper = document.querySelector("#results-wrapper");

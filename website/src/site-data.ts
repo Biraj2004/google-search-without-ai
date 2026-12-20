@@ -45,7 +45,7 @@ export const questions = [
   {
     question: "What does Search AI Suggestion Off hide?",
     answer:
-      "It hides a matching AI Overview container on supported Google All results. Ordinary search results and other search tabs remain available.",
+      "It hides matching AI Overview cards and their labelled Ask anything follow-up prompt on supported Google All results. The AI Mode tab, ordinary search results and other search tabs remain available.",
   },
   {
     question: "Can I still use AI Mode?",

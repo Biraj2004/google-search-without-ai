@@ -73,7 +73,17 @@ function start(): void {
         childList: true,
         characterData: true,
         attributes: true,
-        attributeFilter: ["data-dvz-sf", "role", "id"],
+        attributeFilter: [
+          "data-dvz-sf",
+          "role",
+          "id",
+          "aria-label",
+          "placeholder",
+          "aria-placeholder",
+          "data-placeholder",
+          "title",
+          "contenteditable",
+        ],
         subtree: true,
       });
       schedule();
