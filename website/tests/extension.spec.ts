@@ -49,6 +49,20 @@ test("built Chromium extension hides only All and remembers its state", async ()
     const overview = page.locator('[data-dvz-sf="aio"]');
     await expect(overview).toBeHidden();
     await expect(page.getByRole("link", { name: "AI Mode" })).toBeVisible();
+    // Google can replace the entire results wrapper during navigation.
+    await page.evaluate(() => {
+      const wrapper = document.querySelector("#results-wrapper");
+      if (!wrapper) throw new Error("Missing results wrapper");
+      const replacement = wrapper.cloneNode(true) as Element;
+      replacement
+        .querySelectorAll("[data-overview-off-hidden]")
+        .forEach((element) => {
+          element.removeAttribute("data-overview-off-hidden");
+        });
+      wrapper.replaceWith(replacement);
+    });
+    await expect(overview).toHaveAttribute("data-overview-off-hidden", "");
+    await expect(overview).toBeHidden();
     await expect
       .poll(() =>
         worker.evaluate(() =>

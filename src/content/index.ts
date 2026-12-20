@@ -13,23 +13,41 @@ function start(): void {
   let revision = 0;
   let inAllResults = true;
   let lastUrl = location.href;
+  let observedRoot: Node = document;
+  const rootObserver = new MutationObserver(() => {
+    if (!observedRoot.isConnected || lastUrl !== location.href) {
+      lastUrl = location.href;
+      schedule();
+    }
+  });
   const observer = new MutationObserver(() => {
     const changed = lastUrl !== location.href;
     lastUrl = location.href;
     if (inAllResults || (changed && isAllResults(lastUrl))) schedule();
   });
 
+  function watchRoot(root: Node): void {
+    rootObserver.disconnect();
+    observedRoot = root;
+    // Watch direct children of ancestors so replacing the results wrapper is noticed.
+    for (let parent = root.parentNode; parent; parent = parent.parentNode) {
+      rootObserver.observe(parent, { childList: true });
+    }
+  }
+
   function scan(): void {
     frame = undefined;
     try {
       if (!enabled) {
         observer.disconnect();
+        rootObserver.disconnect();
         unhide(document);
         return;
       }
       inAllResults = isAllResults(location.href);
       if (!inAllResults) {
         observer.disconnect();
+        rootObserver.disconnect();
         unhide(document);
         // Keep watching for a same-document return to All results.
         observer.observe(document, { childList: true, subtree: true });
@@ -44,16 +62,19 @@ function start(): void {
       const results =
         document.querySelector("#search") ??
         document.querySelector('main, [role="main"]');
+      const root = results?.parentElement ?? document;
       observer.disconnect();
-      observer.observe(results?.parentElement ?? document, {
+      observer.observe(root, {
         childList: true,
         characterData: true,
         attributes: true,
         attributeFilter: ["data-dvz-sf", "role", "id"],
         subtree: true,
       });
+      watchRoot(root);
     } catch {
       observer.disconnect();
+      rootObserver.disconnect();
       unhide(document);
     }
   }
@@ -67,6 +88,7 @@ function start(): void {
     if (enabled) schedule();
     else {
       observer.disconnect();
+      rootObserver.disconnect();
       if (frame !== undefined) cancelAnimationFrame(frame);
       frame = undefined;
       unhide(document);
