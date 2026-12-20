@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-Run the commands in [development](development.md). Tests cover URL modes, detection, reversible marking, stored state, toolbar events, content lifecycle, manifest generation, icons and archive creation.
+Run the commands in [development](development.md). Tests cover URL modes, detection, reversible marking, stored state, toolbar events, content lifecycle, manifest generation, icons and archive creation. Run `npm run site:test` after installing Playwright Chromium to check the built extension and website in a browser.
 
 ## Live observations and manual matrix
 
@@ -16,8 +16,8 @@ The live browser check on 20 December 2026 used English Google results. Google m
 | Images                                   | Observed `udm=2`; URL exclusion covered by tests.                                                                                |
 | News                                     | Observed `tbm=nws`; URL exclusion covered by tests.                                                                              |
 | Videos                                   | Observed `udm=vids`; URL exclusion covered by tests.                                                                             |
-| Toolbar ON/OFF and other tabs            | Covered with simulated extension APIs; browser installation check pending.                                                       |
-| Browser restart                          | Local state covered in unit tests; real restart check pending.                                                                   |
+| Toolbar ON/OFF and other tabs            | Toolbar clicks covered with simulated APIs. The built Chromium extension is tested with local state changes and search fixtures. |
+| Browser restart                          | Chromium profile restart and saved state checked in Playwright. Firefox restart remains untested.                                |
 | Chrome, Vivaldi and Firefox installation | Manual loading and interaction checks pending.                                                                                   |
 | Incognito/private windows                | Not tested. Browser access is controlled by the browser's extension settings; private sessions may use separate extension state. |
 
