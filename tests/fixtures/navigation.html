@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Search navigation fixture</title>
+  </head>
+  <body>
+    <form id="search-form">
+      <input name="q" aria-label="Search" />
+      <button>Search</button>
+    </form>
+    <main id="main">
+      <div id="heading-slot"></div>
+      <div id="first-results">
+        <div id="search">
+          <article id="initial-overview" class="MjjYud">
+            <h2>AI Overview</h2>
+            <section data-dvz-sf="aio">Initial overview</section>
+          </article>
+        </div>
+      </div>
+      <div id="next-results"></div>
+    </main>
+    <script>
+      const form = document.getElementById("search-form");
+      const first = document.getElementById("first-results");
+      const next = document.getElementById("next-results");
+      const heading = document.getElementById("heading-slot");
+      function renderNext() {
+        first.hidden = true;
+        next.innerHTML =
+          '<article id="next-overview" class="MjjYud"><h2>AI Overview</h2><section data-dvz-sf="aio">Next overview</section></article>';
+      }
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        history.pushState(null, "", "/search?q=second");
+        setTimeout(renderNext, 100);
+      });
+      if (new URLSearchParams(location.search).get("q") === "second") {
+        first.querySelector("h2").remove();
+        setTimeout(() => {
+          heading.innerHTML = "<h2>AI Overview</h2>";
+        }, 300);
+      }
+    </script>
+  </body>
+</html>

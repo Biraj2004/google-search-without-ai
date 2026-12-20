@@ -5,52 +5,49 @@ import { decodeState, readState } from "../core/state";
 import { extensionApi } from "../platform/api";
 import { STATE_KEY } from "../shared/constants";
 
+const RESULTS_AREA = '#main, #search, main, [role="main"], [data-dvz-sf="aio"]';
+
+function affectsResults(change: MutationRecord): boolean {
+  const target =
+    change.target.nodeType === Node.ELEMENT_NODE
+      ? (change.target as Element)
+      : change.target.parentElement;
+  if (target?.closest(RESULTS_AREA)) return true;
+  if (change.type !== "childList") return false;
+  return Array.from(change.addedNodes).some((node) => {
+    if (node.nodeType !== Node.ELEMENT_NODE) return false;
+    const element = node as Element;
+    return !!(
+      element.matches(RESULTS_AREA) || element.querySelector(RESULTS_AREA)
+    );
+  });
+}
+
+// Navigation events also cover same-document URL changes without DOM updates.
+const navigation = (window as Window & { navigation?: EventTarget }).navigation;
+
 function start(): void {
   if (!isAllResults(location.href)) return;
   const api = extensionApi();
   let enabled = false;
   let frame: number | undefined;
   let revision = 0;
-  let inAllResults = true;
   let lastUrl = location.href;
-  let observedRoot: Node = document;
-  const rootObserver = new MutationObserver(() => {
-    if (!observedRoot.isConnected || lastUrl !== location.href) {
-      lastUrl = location.href;
-      schedule();
-    }
-  });
-  const observer = new MutationObserver(() => {
+  const observer = new MutationObserver((changes) => {
     const changed = lastUrl !== location.href;
     lastUrl = location.href;
-    if (inAllResults || (changed && isAllResults(lastUrl))) schedule();
+    if (changed || changes.some(affectsResults)) schedule();
   });
-
-  function watchRoot(root: Node): void {
-    rootObserver.disconnect();
-    observedRoot = root;
-    // Watch direct children of ancestors so replacing the results wrapper is noticed.
-    for (let parent = root.parentNode; parent; parent = parent.parentNode) {
-      rootObserver.observe(parent, { childList: true });
-    }
-  }
 
   function scan(): void {
     frame = undefined;
     try {
       if (!enabled) {
-        observer.disconnect();
-        rootObserver.disconnect();
         unhide(document);
         return;
       }
-      inAllResults = isAllResults(location.href);
-      if (!inAllResults) {
-        observer.disconnect();
-        rootObserver.disconnect();
+      if (!isAllResults(location.href)) {
         unhide(document);
-        // Keep watching for a same-document return to All results.
-        observer.observe(document, { childList: true, subtree: true });
         return;
       }
       ensureStyle(document);
@@ -59,22 +56,7 @@ function start(): void {
         if (!matches.includes(marked)) marked.removeAttribute(MARKER);
       }
       hide(matches);
-      const results =
-        document.querySelector("#search") ??
-        document.querySelector('main, [role="main"]');
-      const root = results?.parentElement ?? document;
-      observer.disconnect();
-      observer.observe(root, {
-        childList: true,
-        characterData: true,
-        attributes: true,
-        attributeFilter: ["data-dvz-sf", "role", "id"],
-        subtree: true,
-      });
-      watchRoot(root);
     } catch {
-      observer.disconnect();
-      rootObserver.disconnect();
       unhide(document);
     }
   }
@@ -85,10 +67,18 @@ function start(): void {
 
   function apply(value: boolean): void {
     enabled = value;
-    if (enabled) schedule();
-    else {
+    if (enabled) {
+      // Google can render results and headings in different, persistent wrappers.
+      observer.observe(document, {
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ["data-dvz-sf", "role", "id"],
+        subtree: true,
+      });
+      schedule();
+    } else {
       observer.disconnect();
-      rootObserver.disconnect();
       if (frame !== undefined) cancelAnimationFrame(frame);
       frame = undefined;
       unhide(document);
@@ -101,9 +91,12 @@ function start(): void {
       apply(decodeState(changes[STATE_KEY]?.newValue));
     }
   });
-  addEventListener("popstate", () => {
+  const onNavigation = () => {
     if (enabled) schedule();
-  });
+  };
+  addEventListener("popstate", onNavigation);
+  addEventListener("pageshow", onNavigation);
+  navigation?.addEventListener("currententrychange", onNavigation);
   const initialRevision = revision;
   void readState(api)
     .then((value) => {
@@ -130,10 +123,12 @@ function startWhenAllResults(): void {
     if (!isAllResults(location.href)) return;
     waiting.disconnect();
     removeEventListener("popstate", check);
+    navigation?.removeEventListener("currententrychange", check);
     start();
   }
   waiting.observe(document, { childList: true, subtree: true });
   addEventListener("popstate", check);
+  navigation?.addEventListener("currententrychange", check);
 }
 
 try {
