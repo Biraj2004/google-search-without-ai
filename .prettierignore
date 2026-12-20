@@ -5,3 +5,8 @@ coverage
 package-lock.json
 *.png
 *.svg
+docs/**
+website/.ssr/**
+website/dist/**
+website/test-results/**
+website/playwright-report/**

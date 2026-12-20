@@ -13,3 +13,7 @@ Thumbs.db
 .vscode/
 # Store submission materials may include private working files.
 store/private/
+website/.ssr/
+website/dist/
+website/test-results/
+website/playwright-report/

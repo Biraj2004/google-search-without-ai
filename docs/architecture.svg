@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-labelledby="title desc">
+  <title id="title">Extension architecture</title>
+  <desc id="desc">The background handles the toolbar and stores the state. The content script reads that state and uses local rules to mark matching overview containers.</desc>
+  <g fill="#e2e8f0" stroke="#475569" stroke-width="2">
+    <rect x="15" y="20" width="190" height="70" rx="10"/>
+    <rect x="285" y="20" width="190" height="70" rx="10"/>
+    <rect x="555" y="20" width="190" height="70" rx="10"/>
+    <rect x="285" y="155" width="190" height="70" rx="10"/>
+    <rect x="555" y="155" width="190" height="70" rx="10"/>
+  </g>
+  <g stroke="#0d9488" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M205 55 H277 M271 49 L277 55 L271 61"/>
+    <path d="M555 70 H483 M489 64 L483 70 L489 76"/>
+    <path d="M380 90 V147 M374 141 L380 147 L386 141"/>
+    <path d="M475 190 H547 M541 184 L547 190 L541 196"/>
+  </g>
+  <g fill="#0f172a" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
+    <text x="110" y="50">Background</text><text x="110" y="70">Toolbar events</text>
+    <text x="380" y="50">Local storage</text><text x="380" y="70">Enabled state</text>
+    <text x="650" y="50">Content script</text><text x="650" y="70">All results only</text>
+    <text x="380" y="185">Local rules</text><text x="380" y="205">Detector</text>
+    <text x="650" y="185">Page marker</text><text x="650" y="205">Reversible style</text>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560">
+  <rect width="100%" height="100%" fill="#103c32"/>
+  <path d="M0 548 H1400" stroke="#93e2b6" stroke-width="4"/>
+  <g font-family="Arial, sans-serif" fill="#f4f5e9"><svg x="78" y="158" width="190" height="190" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
+  <title id="title">Overview Off</title>
+  <desc id="desc">An eye crossed by a mint line on a deep green square.</desc>
+  <rect x="3" y="3" width="94" height="94" rx="23" fill="#17483d"/>
+  <g fill="none" stroke="#f4f5e9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 50 Q50 17 83 50 Q50 83 17 50Z"/>
+    <circle cx="50" cy="50" r="8" fill="#f4f5e9" stroke="none"/>
+  </g>
+  <path d="M28 77 72 23" fill="none" stroke="#17483d" stroke-width="13" stroke-linecap="round"/>
+  <path d="M28 77 72 23" fill="none" stroke="#93e2b6" stroke-width="6" stroke-linecap="round"/>
+</svg>
+
+      <text x="300" y="240" font-size="64" font-weight="700">Overview Off</text>
+      <text x="302" y="293" font-size="28" fill="#bbd9c8">Hide AI Overviews on All results</text>
+      <g transform="translate(885 96)">
+        <rect width="430" height="368" rx="20" fill="#f4f5e9"/>
+        <path d="M0 52 H430" stroke="#c5d1c5"/>
+        <circle cx="25" cy="26" r="5" fill="#709888"/>
+        <circle cx="43" cy="26" r="5" fill="#709888"/>
+        <rect x="30" y="86" width="310" height="18" rx="9" fill="#d5dfd4"/>
+        <rect x="30" y="133" width="180" height="12" rx="6" fill="#39775e"/>
+        <path d="M30 173 H396 M30 260 H396" stroke="#c5d1c5"/>
+        <rect x="30" y="192" width="245" height="12" rx="6" fill="#39775e"/>
+        <rect x="30" y="219" width="350" height="8" rx="4" fill="#9aafa1"/>
+        <rect x="30" y="280" width="210" height="12" rx="6" fill="#39775e"/>
+        <rect x="30" y="308" width="320" height="8" rx="4" fill="#9aafa1"/>
+      </g></g>
+</svg>

@@ -84,6 +84,8 @@ const lines = git(
     range,
     "--",
     "src",
+    "assets/logo.svg",
+    "assets/logo-off.svg",
     "scripts",
     "manifest",
     "tests",

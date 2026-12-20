@@ -1,4 +1,4 @@
-# Store listing
+# Chrome Web Store listing
 
 **Name:** Overview Off
 
@@ -6,12 +6,14 @@
 
 **Category:** Productivity
 
-**Detailed description:** Hide matching AI Overview blocks on supported Google All results. Toggle the extension from the toolbar to restore them. AI Mode and other search tabs remain available. The extension remembers its setting locally.
+**Detailed description:** Overview Off hides matching AI Overview blocks on supported Google All results. It starts on after installation. Click the toolbar icon to turn it off and restore the overview, then click again to turn it on. The grey icon and OFF badge indicate the disabled state. AI Mode and other search tabs remain available. The browser remembers the setting locally.
+
+Google changes its layouts and results vary by region. Unrecognized layouts remain visible. The current domain list covers google.com and google.co.in.
 
 **Single purpose:** Hide AI Overviews on the regular Google All results page.
 
-**Keywords:** search, overview, Google Search, productivity
+**Support URL:** https://github.com/Biraj2004/google-search-without-ai/issues
 
-**Support URL:** TODO: Add the repository issue tracker URL.
+**Privacy policy:** https://biraj2004.github.io/google-search-without-ai/privacy/
 
-See [permission justification](permissions-justification.md) and [privacy policy](privacy-policy.md).
+See [permission justification](permissions-justification.md), [data disclosure](data-disclosure.md), [privacy policy](privacy-policy.md) and [artwork](assets.md). The listing has not been submitted. Complete the store form and add genuine screenshots before publishing.
