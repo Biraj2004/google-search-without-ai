@@ -1,11 +1,11 @@
 <p align="center"><img src="assets/logo.svg" width="96" height="96" alt="Search AI Overview Off logo"></p>
-<h1 align="center">Search AI Overview Off</h1>
+<h1 align="center">Google Search AI Overview Off</h1>
 <p align="center">Hide AI Overviews on Google All results with one toolbar click.</p>
 <p align="center"><a href="https://biraj2004.github.io/google-search-without-ai/">Documentation</a> · <a href="https://github.com/Biraj2004/google-search-without-ai/releases">Releases</a> · <a href="https://github.com/Biraj2004/google-search-without-ai/issues">Support</a> · <a href="LICENSE">MIT License</a></p>
 
 ## What it does
 
-Search AI Overview Off hides matching AI Overview containers on supported Google All results. AI Mode and other search tabs remain available. The extension starts ON. Click its toolbar icon to switch OFF and click again to switch ON. The grey icon and OFF badge show the disabled state.
+Google Search AI Overview Off hides matching AI Overview containers on supported Google All results. AI Mode and other search tabs remain available. The extension starts ON. Click its toolbar icon to switch OFF and click again to switch ON. The grey icon and OFF badge show the disabled state.
 
 The extension keeps matching elements in the page so they can be restored. It leaves unfamiliar layouts visible.
 
