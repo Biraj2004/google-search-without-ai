@@ -678,15 +678,22 @@ h2 {
     grid-column: 1 / -1;
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 700px) {
   :root {
     --header-height: 62px;
   }
-  .wrap {
-    width: calc(100% - 32px);
-  }
   .header-inner {
     position: relative;
+  }
+  .header-inner .brand {
+    min-width: 0;
+    white-space: normal;
+    font-size: 0.98rem;
+    line-height: 1.15;
+    gap: 8px;
+  }
+  .mobile-navigation {
+    flex: none;
   }
   .desktop-nav {
     display: none;
@@ -713,6 +720,11 @@ h2 {
   }
   .mobile-nav a {
     padding: 11px 0;
+  }
+}
+@media (max-width: 560px) {
+  .wrap {
+    width: calc(100% - 32px);
   }
   h1 {
     font-size: clamp(2.65rem, 11vw, 3.6rem);

@@ -97,7 +97,11 @@ it("prepares versioned ZIPs, reuses a tag on retry, and increments the next rele
         ).version,
       ).toBe(first);
       expect(
-        (await readFile(join(work, "artifacts", `overview-off-${browser}.zip`)))
+        (
+          await readFile(
+            join(work, "artifacts", `search-ai-overview-off-${browser}.zip`),
+          )
+        )
           .subarray(0, 2)
           .toString(),
       ).toBe("PK");

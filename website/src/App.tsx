@@ -16,14 +16,7 @@ import {
   MotionConfig,
   useReducedMotion,
 } from "motion/react";
-import {
-  brand,
-  href,
-  productName,
-  questions,
-  repository,
-  type PagePath,
-} from "./site-data";
+import { brand, href, questions, repository, type PagePath } from "./site-data";
 
 const base = import.meta.env.BASE_URL;
 const nav = [
@@ -105,7 +98,7 @@ function Header({ path }: { path: PagePath }) {
       if (event.target instanceof Node && !details.contains(event.target))
         close();
     };
-    const desktop = window.matchMedia("(min-width: 561px)");
+    const desktop = window.matchMedia("(min-width: 701px)");
     const onWidth = () => {
       if (desktop.matches) close();
     };
@@ -370,7 +363,7 @@ function Privacy() {
     <>
       <h1>Privacy</h1>
       <p className="lead">
-        Overview Off does not collect or transmit personal data.
+        Search AI Overview Off does not collect or transmit personal data.
       </p>
       <h2>Extension data</h2>
       <p>
@@ -429,8 +422,8 @@ function Terms() {
       </p>
       <h2>Independent project</h2>
       <p>
-        Overview Off is not affiliated with, endorsed by or sponsored by Google.
-        Google and Google Search are trademarks of Google LLC.
+        Search AI Overview Off is not affiliated with, endorsed by or sponsored
+        by Google. Google and Google Search are trademarks of Google LLC.
       </p>
     </>
   );
@@ -441,7 +434,11 @@ function Credits() {
     <>
       <h1>Credits and license</h1>
       <p className="lead">
-        Overview Off is an open-source project by Biraj Sarkar.
+        Search AI Overview Off is an open-source project by{" "}
+        <ExternalLink to="https://github.com/Biraj2004">
+          Biraj Sarkar
+        </ExternalLink>
+        .
       </p>
       <h2>Project artwork</h2>
       <p>
@@ -550,7 +547,6 @@ function Footer() {
       <div className="wrap footer-inner">
         <div className="footer-brand">
           <Brand />
-          <p className="footer-product">{productName}</p>
           <p>Open-source browser extension for Google All results.</p>
         </div>
         <nav className="footer-links" aria-label="Explore documentation">
@@ -568,7 +564,9 @@ function Footer() {
         </nav>
       </div>
       <div className="wrap footer-bottom">
-        <span>By Biraj Sarkar</span>
+        <ExternalLink to="https://github.com/Biraj2004">
+          Developed by Biraj Sarkar
+        </ExternalLink>
         <ExternalLink to={`${repository}/blob/master/LICENSE`}>
           MIT License
         </ExternalLink>

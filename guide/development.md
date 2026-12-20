@@ -28,7 +28,7 @@ Verify the domain serves Google search, add it to `src/shared/google-domains.jso
 
 Code pushes to the default branch run the release workflow. Changes limited to Markdown files or documentation folders do not release. The workflow runs the checks, increments the patch version and builds both ZIPs with the commit summaries.
 
-The [v1.0.2 workflow run](https://github.com/Biraj2004/google-search-without-ai/actions/runs/50639778514) built both packages, then failed to push its tag with HTTP 403. The [v1.0.2 release](https://github.com/Biraj2004/google-search-without-ai/releases/tag/v1.0.2) was published manually. Automatic publication has not succeeded in the observed runs.
+The [v1.0.3 workflow run](https://github.com/Biraj2004/google-search-without-ai/actions/runs/50640609663) built both packages, then failed to push its tag with HTTP 403. The [v1.0.3 release](https://github.com/Biraj2004/google-search-without-ai/releases/tag/v1.0.3) was published manually. Automatic publication has not succeeded in the observed runs.
 
 The version change is committed on the release tag. The default branch keeps its base version. The next release uses the highest version tag or the package version, whichever is newer. For a major or minor change, update the base version in `package.json` and `package-lock.json` before pushing. The next release increments that base patch.
 

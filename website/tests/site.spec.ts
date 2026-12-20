@@ -27,6 +27,9 @@ test("home example changes state without shifting its frame", async ({
 for (const size of [
   { width: 320, height: 740 },
   { width: 390, height: 844 },
+  { width: 561, height: 820 },
+  { width: 700, height: 900 },
+  { width: 701, height: 900 },
   { width: 768, height: 1024 },
   { width: 1024, height: 768 },
   { width: 1440, height: 900 },

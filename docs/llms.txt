@@ -1,11 +1,11 @@
-# Google Search AI Overview Off
+# Search AI Overview Off
 
 > A browser extension that hides matching AI Overviews on Google All results and leaves AI Mode available.
 
 ## Documentation
 
-- [Installation and usage | Overview Off](https://biraj2004.github.io/google-search-without-ai/guide/)
-- [Frequently asked questions | Overview Off](https://biraj2004.github.io/google-search-without-ai/faq/)
-- [Privacy | Overview Off](https://biraj2004.github.io/google-search-without-ai/privacy/)
-- [Terms of use | Overview Off](https://biraj2004.github.io/google-search-without-ai/terms/)
-- [Credits and license | Overview Off](https://biraj2004.github.io/google-search-without-ai/credits/)
+- [Installation and usage | Search AI Overview Off](https://biraj2004.github.io/google-search-without-ai/guide/)
+- [Frequently asked questions | Search AI Overview Off](https://biraj2004.github.io/google-search-without-ai/faq/)
+- [Privacy | Search AI Overview Off](https://biraj2004.github.io/google-search-without-ai/privacy/)
+- [Terms of use | Search AI Overview Off](https://biraj2004.github.io/google-search-without-ai/terms/)
+- [Credits and license | Search AI Overview Off](https://biraj2004.github.io/google-search-without-ai/credits/)

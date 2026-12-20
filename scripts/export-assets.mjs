@@ -9,7 +9,7 @@ const escapeXml = (value) =>
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
-const name = escapeXml(config.shortName);
+const name = escapeXml(config.name);
 const fullName = escapeXml(config.name);
 const mark = (x, y, size) =>
   logo.replace(
@@ -20,7 +20,7 @@ const mark = (x, y, size) =>
 function promo(width, height, large) {
   const content = large
     ? `${mark(78, 158, 190)}
-      <text x="300" y="240" font-size="64" font-weight="700">${name}</text>
+      <text x="300" y="240" font-size="44" font-weight="700">${name}</text>
       <text x="302" y="293" font-size="28" fill="#bbd9c8">Hide AI Overviews on All results</text>
       <g transform="translate(885 96)">
         <rect width="430" height="368" rx="20" fill="#f4f5e9"/>
@@ -36,8 +36,8 @@ function promo(width, height, large) {
         <rect x="30" y="308" width="320" height="8" rx="4" fill="#9aafa1"/>
       </g>`
     : `${mark(27, 76, 112)}
-      <text x="151" y="130" font-size="31" font-weight="700">${name}</text>
-      <text x="152" y="158" font-size="16" fill="#bbd9c8">Hide AI Overviews</text>`;
+      <text x="151" y="127" font-size="22" font-weight="700">${name}</text>
+      <text x="152" y="155" font-size="16" fill="#bbd9c8">Hide AI Overviews</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <rect width="100%" height="100%" fill="#103c32"/>
   <path d="M0 ${height - 12} H${width}" stroke="#93e2b6" stroke-width="4"/>
