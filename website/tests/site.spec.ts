@@ -285,9 +285,22 @@ test("crawl and AI discovery files point to the canonical site", async ({
   const summary = await llms.text();
   expect(summary).toContain("google.com and google.co.in");
   expect(summary).toContain("makes no network requests");
+  expect(summary).toContain("collects no telemetry or analytics");
   expect(summary).toContain(
     "https://github.com/Biraj2004/google-search-without-ai/releases",
   );
+});
+
+test("privacy page distinguishes extension data from website hosting", async ({
+  page,
+}) => {
+  await page.goto("privacy/");
+  await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
+  await expect(page.getByText(/collects no extension telemetry/)).toBeVisible();
+  await expect(page.getByText(/makes no network requests/)).toBeVisible();
+  await expect(
+    page.getByText(/hosting provider may process technical information/),
+  ).toBeVisible();
 });
 
 test("site requests only its own files", async ({ page }) => {

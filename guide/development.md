@@ -30,7 +30,7 @@ The [release workflow](../.github/workflows/release.yml) runs on pushes to `mast
 
 The workflow validates the extension, increments the patch version, creates the version tag and publishes both ZIPs with a release summary. Its job has the required `contents: write` permission. The [Actions page](https://github.com/Biraj2004/google-search-without-ai/actions/workflows/release.yml) shows release runs separately from Pages deployments.
 
-The v1.0.4 tag push initially failed with HTTP 403 because the workflow did not have write permission. That was fixed before v1.0.5. The [v1.0.6 release](https://github.com/Biraj2004/google-search-without-ai/releases/tag/v1.0.6) was published automatically with Chromium and Firefox packages; its [release workflow run](https://github.com/Biraj2004/google-search-without-ai/actions/runs/50658709427) succeeded.
+The v1.0.4 tag push initially failed with HTTP 403 because the workflow did not have write permission. The release job was subsequently granted `contents: write`. Check the [release workflow](https://github.com/Biraj2004/google-search-without-ai/actions/workflows/release.yml) and [latest release](https://github.com/Biraj2004/google-search-without-ai/releases/latest) for current run status and packages.
 
 The version change is committed on the release tag. The default branch keeps its base version. The next release uses the highest version tag or the package version, whichever is newer. For a major or minor change, update the base version in `package.json` and `package-lock.json` before pushing. The next release increments that base patch.
 

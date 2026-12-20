@@ -5,6 +5,10 @@ import { NAME } from "../shared/constants";
 
 const api = extensionApi();
 
+function reportFailure(operation: string): void {
+  console.error(`Search AI Suggestion Off: ${operation} failed.`);
+}
+
 async function showState(enabled: boolean): Promise<void> {
   const path = Object.fromEntries(
     [16, 32, 48, 128].map((size) => [
@@ -36,16 +40,20 @@ async function toggle(tab: TabInfo): Promise<void> {
 // Serialize clicks so rapid presses do not read the same previous value.
 let pending: Promise<void> = Promise.resolve();
 api.action.onClicked.addListener((tab) => {
-  pending = pending.then(() => toggle(tab)).catch(() => undefined);
+  pending = pending
+    .then(() => toggle(tab))
+    .catch(() => {
+      reportFailure("toolbar toggle");
+    });
 });
 api.runtime.onInstalled.addListener(() => {
-  void restore().catch(() => undefined);
+  void restore().catch(() => reportFailure("toolbar state restore"));
 });
 api.runtime.onStartup.addListener(() => {
-  void restore().catch(() => undefined);
+  void restore().catch(() => reportFailure("toolbar state restore"));
 });
 api.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && "enabled" in changes)
-    void restore().catch(() => undefined);
+    void restore().catch(() => reportFailure("toolbar state restore"));
 });
-void restore().catch(() => undefined);
+void restore().catch(() => reportFailure("toolbar state restore"));

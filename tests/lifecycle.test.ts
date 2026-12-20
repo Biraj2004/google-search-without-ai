@@ -44,10 +44,27 @@ beforeEach(() => {
     '<main id="search"><section data-dvz-sf="aio"><h2>AI Overview</h2></section></main>';
 });
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
 describe("background lifecycle", () => {
+  it("reports local-setting failures without logging search data", async () => {
+    const { api } = makeApi();
+    api.storage.local.get = vi.fn(async () => {
+      throw new Error("storage unavailable");
+    });
+    const report = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("browser", api as unknown as ExtensionApi);
+    await import("../src/background/index");
+    await vi.waitFor(() =>
+      expect(report).toHaveBeenCalledWith(
+        "Search AI Suggestion Off: toolbar state restore failed.",
+      ),
+    );
+    expect(JSON.stringify(report.mock.calls)).not.toContain("plants");
+  });
+
   it("restores the toolbar and serializes toggles without reloading AI Mode", async () => {
     const { api, clicked } = makeApi();
     vi.stubGlobal("browser", api as unknown as ExtensionApi);
@@ -70,6 +87,23 @@ describe("background lifecycle", () => {
 });
 
 describe("content lifecycle", () => {
+  it("leaves results visible and reports setting failures without search data", async () => {
+    const { api } = makeApi();
+    api.storage.local.get = vi.fn(async () => {
+      throw new Error("storage unavailable");
+    });
+    const report = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("browser", api);
+    await import("../src/content/index");
+    await vi.waitFor(() =>
+      expect(report).toHaveBeenCalledWith(
+        "Search AI Suggestion Off: could not read the local setting; leaving results visible.",
+      ),
+    );
+    expect(document.querySelector(`[${MARKER}]`)).toBeNull();
+    expect(JSON.stringify(report.mock.calls)).not.toContain("plants");
+  });
+
   it("applies and reverses hiding when storage changes", async () => {
     const { api, changed } = makeApi();
     vi.stubGlobal("browser", api);

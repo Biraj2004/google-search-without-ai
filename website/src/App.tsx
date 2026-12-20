@@ -368,20 +368,25 @@ function Privacy() {
     <>
       <h1>Privacy</h1>
       <p className="lead">
-        Search AI Suggestion Off does not collect or transmit personal data.
+        Search AI Suggestion Off collects no extension telemetry and sends no
+        data from your searches.
       </p>
       <h2>Extension data</h2>
       <p>
-        The extension reads the current Google search URL and page structure to
-        identify a matching overview. It stores only the ON or OFF setting in
-        local extension storage. It does not store search terms, browsing
-        history or page content.
+        The extension checks the current Google Search URL and page structure
+        locally to identify matching content. A search term may appear in the
+        URL, but it is not saved. The only stored value is the ON or OFF setting
+        in local extension storage; search terms, browsing history, page content
+        and identifiers are not stored.
       </p>
-      <h2>Network activity</h2>
+      <h2>Telemetry and network activity</h2>
       <p>
-        The extension makes no network requests. It has no analytics,
-        advertising or remote configuration. Google Search and the browser
-        operate independently of the extension.
+        The extension has no telemetry, analytics, usage metrics, crash
+        reporting, diagnostics, advertising or remote configuration. It makes no
+        network requests and does not transmit, sell or share extension data.
+        Matching page elements are hidden, not deleted, and are restored when
+        hiding is turned off. Google Search and the browser handle search
+        requests and browser data independently of this extension.
       </p>
       <h2>This website</h2>
       <p>

@@ -7,6 +7,10 @@ import { STATE_KEY } from "../shared/constants";
 
 const RESULTS_AREA = '#main, #search, main, [role="main"], [data-dvz-sf="aio"]';
 
+function reportFailure(message: string): void {
+  console.error(`Search AI Suggestion Off: ${message}`);
+}
+
 function affectsResults(change: MutationRecord): boolean {
   const target =
     change.target.nodeType === Node.ELEMENT_NODE
@@ -57,6 +61,7 @@ function start(): void {
       }
       hide(matches);
     } catch {
+      reportFailure("result scan failed; leaving the page unchanged.");
       unhide(document);
     }
   }
@@ -112,7 +117,12 @@ function start(): void {
     .then((value) => {
       if (revision === initialRevision) apply(value);
     })
-    .catch(() => apply(false));
+    .catch(() => {
+      reportFailure(
+        "could not read the local setting; leaving results visible.",
+      );
+      apply(false);
+    });
 }
 
 function startWhenAllResults(): void {
@@ -144,5 +154,7 @@ function startWhenAllResults(): void {
 try {
   startWhenAllResults();
 } catch {
-  /* Leave the page unchanged if initialization fails. */
+  console.error(
+    "Search AI Suggestion Off: initialization failed; leaving the page unchanged.",
+  );
 }

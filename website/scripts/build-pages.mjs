@@ -115,7 +115,7 @@ await writeFile(
 - **Toggle:** The extension starts enabled. Use its toolbar button to turn hiding off or on.
 - **Supported domains:** google.com and google.co.in. Other domains and languages have not been verified.
 - **Browsers:** Chrome and Chromium-compatible desktop browsers, plus Firefox desktop. Separate packages are provided for Chromium and Firefox.
-- **Privacy:** Search URL and page structure are checked locally. The extension stores only the ON/OFF setting and makes no network requests.
+- **Privacy:** Search URL and page structure are checked locally. The extension stores only the ON/OFF setting, collects no telemetry or analytics, and makes no network requests. Matching elements are hidden, not deleted.
 - **Limitations:** Google can change its page layouts. Unrecognized layouts are left visible.
 - **License:** MIT.
 

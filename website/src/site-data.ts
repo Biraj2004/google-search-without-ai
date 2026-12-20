@@ -60,7 +60,7 @@ export const questions = [
   {
     question: "Does the extension collect my searches?",
     answer:
-      "No. It checks the search URL and page structure locally and stores only the enabled setting in browser extension storage. It makes no network requests.",
+      "No. It checks the search URL and page structure locally, stores only the enabled setting in local extension storage, and collects no telemetry, analytics, crash reports, or diagnostics. It makes no network requests.",
   },
   {
     question: "Which browsers and domains are supported?",

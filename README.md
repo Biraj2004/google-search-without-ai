@@ -28,7 +28,7 @@ For local installation in Chrome, Edge, Brave, Vivaldi, Opera, Arc or Firefox de
 
 ## Privacy
 
-The extension reads the current Google search URL and page structure to identify matching results. It stores only the ON/OFF setting in local extension storage. It makes no network requests and does not collect, sell or share personal data. See [privacy and permissions](guide/privacy.md).
+The extension checks the current Google search URL and page structure locally. It stores only the ON/OFF setting in local extension storage; it does not collect telemetry, analytics, crash reports, or search history, and it makes no network requests. Matching page elements are hidden, not deleted. See [privacy and data protection](guide/privacy.md) and the [store data disclosure](store/data-disclosure.md).
 
 ## Browser support
 
@@ -58,7 +58,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), the [development guide](guide/developmen
 
 Extension source, manifest, packaging, version-configuration or toolbar-logo changes pushed to the default branch trigger the release workflow. It validates the extension and prepares version-tagged Chromium and Firefox ZIPs with release notes. Website-, test- and documentation-only changes do not trigger an extension release.
 
-The latest release is [v1.0.6](https://github.com/Biraj2004/google-search-without-ai/releases/tag/v1.0.6), published by the automated workflow with both browser packages. An earlier tag-push permission failure was fixed by granting write access to the release job; see the [release guide](guide/development.md#release).
+The [latest release](https://github.com/Biraj2004/google-search-without-ai/releases/latest) contains the automated Chromium and Firefox packages. An earlier tag-push permission failure was fixed by granting write access to the release job; see the [release guide](guide/development.md#release).
 
 ## License and credits
 
