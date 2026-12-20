@@ -260,16 +260,18 @@ function Home() {
       <section className="facts" aria-label="At a glance">
         <div className="wrap facts-inner">
           <div>
-            <strong>1 click</strong>
-            <span>to toggle the extension</span>
+            <strong>All results only</strong>
+            <span>AI Mode and other search tabs stay available.</span>
           </div>
           <div>
-            <strong>2 builds</strong>
-            <span>Chromium and Firefox</span>
+            <strong>Toolbar control</strong>
+            <span>Turn hiding on or off whenever you choose.</span>
           </div>
           <div>
-            <strong>0 requests</strong>
-            <span>made by the extension</span>
+            <strong>Local setting</strong>
+            <span>
+              No extension requests; only your ON/OFF preference is saved.
+            </span>
           </div>
         </div>
       </section>

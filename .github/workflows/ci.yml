@@ -41,6 +41,9 @@ on:
       - ".github/workflows/pages.yml"
       - "!**/*.md"
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest

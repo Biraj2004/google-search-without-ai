@@ -31,8 +31,11 @@ for (const size of [
   { width: 700, height: 900 },
   { width: 701, height: 900 },
   { width: 768, height: 1024 },
+  { width: 844, height: 390 },
   { width: 1024, height: 768 },
   { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
+  { width: 2560, height: 1440 },
 ]) {
   test(`fits ${size.width} by ${size.height} in both themes`, async ({
     page,
@@ -59,6 +62,50 @@ for (const size of [
     }
   });
 }
+
+test("touch navigation and controls meet 44px targets on phones and tablets", async ({
+  browser,
+}) => {
+  for (const width of [390, 768]) {
+    const context = await browser.newContext({
+      hasTouch: true,
+      viewport: { width, height: 844 },
+    });
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/google-search-without-ai/");
+
+    const header = page.getByRole("navigation", { name: "Main navigation" });
+    if (width === 390) {
+      const menu = page.locator(".mobile-navigation summary");
+      const menuBox = await menu.boundingBox();
+      expect(menuBox?.width).toBeGreaterThanOrEqual(44);
+      expect(menuBox?.height).toBeGreaterThanOrEqual(44);
+      await menu.tap();
+    }
+
+    for (const link of await header.getByRole("link").all()) {
+      const box = await link.boundingBox();
+      expect(box?.width).toBeGreaterThanOrEqual(44);
+      expect(box?.height).toBeGreaterThanOrEqual(44);
+    }
+    const toggle = page.getByRole("switch", { name: "Extension enabled" });
+    const toggleBox = await toggle.boundingBox();
+    expect(toggleBox?.width).toBeGreaterThanOrEqual(44);
+    expect(toggleBox?.height).toBeGreaterThanOrEqual(44);
+    await toggle.tap();
+    await expect(toggle).not.toBeChecked();
+
+    if (width === 390) await page.locator(".mobile-navigation summary").tap();
+    await header.getByRole("link", { name: "Guide" }).tap();
+    for (const link of await page.locator(".document-nav a").all()) {
+      const box = await link.boundingBox();
+      expect(box?.width).toBeGreaterThanOrEqual(44);
+      expect(box?.height).toBeGreaterThanOrEqual(44);
+    }
+
+    await context.close();
+  }
+});
 
 test("mobile navigation, keyboard dismissal and history work", async ({
   page,

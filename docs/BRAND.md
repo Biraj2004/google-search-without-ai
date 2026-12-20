@@ -23,4 +23,10 @@ Keep the mark square, preserve its proportions and leave clear space around it. 
 | `#f4f5e9` | Light artwork background         |
 | `#39775e` | Green accents                    |
 
+The website uses a complementary theme palette defined in
+[`website/src/styles.css`](../website/src/styles.css). Its light theme uses
+`#f6f5ed` paper, `#183c32` ink and `#17664d` accent; its dark theme uses
+`#14231d` paper, `#eef2e6` ink and `#9ae0b6` accent. Keep those semantic tokens
+coherent rather than substituting the artwork colors directly.
+
 The artwork is original to Search AI Suggestion Off and distributed under the project’s [MIT License](../LICENSE).
