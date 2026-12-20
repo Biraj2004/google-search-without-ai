@@ -48,16 +48,36 @@ describe("overview detection and reversal", () => {
   it("hides only the overview, including its dive button, and restores it", () => {
     fixture("overview");
     const found = findOverviews(document);
-    expect(found).toHaveLength(1);
+    expect(found).toHaveLength(2);
     ensureStyle(document);
     ensureStyle(document);
     hide(found);
-    expect(document.querySelectorAll(`[${MARKER}]`)).toHaveLength(1);
-    expect(found[0]?.querySelector("a")?.textContent).toContain("Dive deeper");
+    expect(document.querySelectorAll(`[${MARKER}]`)).toHaveLength(2);
+    expect(
+      document
+        .querySelector('[data-hveid="overview-header"]')
+        ?.hasAttribute(MARKER),
+    ).toBe(true);
+    expect(
+      document.querySelector("#overview-content")?.hasAttribute(MARKER),
+    ).toBe(true);
+    expect(
+      found.some((element) =>
+        element.querySelector("a")?.textContent?.includes("Dive deeper"),
+      ),
+    ).toBe(true);
+    expect(document.querySelector("#web-results")?.hasAttribute(MARKER)).toBe(
+      false,
+    );
     expect(document.querySelector("nav")?.hasAttribute(MARKER)).toBe(false);
     expect(document.querySelectorAll("#overview-off-style")).toHaveLength(1);
     unhide(document);
     expect(document.querySelectorAll(`[${MARKER}]`)).toHaveLength(0);
+  });
+  it("supports legacy markup with the heading inside the content marker", () => {
+    document.body.innerHTML =
+      '<main id="search"><section data-dvz-sf="aio"><h2>AI Overview</h2><p>Overview text</p></section></main>';
+    expect(findOverviews(document)).toHaveLength(1);
   });
   it("fails open without the matching heading", () => {
     fixture("plain");

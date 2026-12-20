@@ -1,24 +1,42 @@
 import { RULES } from "./rules";
 
+const RESULTS_SCOPE = '#main, main, [role="main"]';
+const BODY_CONTAINER = ".MjjYud";
+const HEADING_SELECTOR = 'h1,h2,h3,[role="heading"]';
+
 export function findOverviews(root: ParentNode): Element[] {
   const results: Element[] = [];
   for (const rule of RULES) {
     for (const element of root.querySelectorAll(rule.container)) {
-      if (!element.closest('#search, main, [role="main"]')) continue;
+      const scope =
+        element.closest(RESULTS_SCOPE) ?? element.closest("#search");
+      if (!scope) continue;
       if (
         element.closest('nav, [role="navigation"]') ||
         element.querySelector('nav, [role="navigation"]')
       )
         continue;
-      const headings = element.querySelectorAll('h1,h2,h3,[role="heading"]');
-      if (
-        Array.from(headings).some(
-          (heading) => heading.textContent?.trim() === rule.heading,
-        )
-      ) {
+
+      const heading = Array.from(scope.querySelectorAll(HEADING_SELECTOR)).find(
+        (candidate) =>
+          candidate.textContent?.trim() === rule.heading &&
+          !candidate.closest('nav, [role="navigation"]'),
+      );
+      if (!heading) continue;
+
+      const nestedHeading = Array.from(
+        element.querySelectorAll(HEADING_SELECTOR),
+      ).some((candidate) => candidate.textContent?.trim() === rule.heading);
+      if (nestedHeading) {
         results.push(element);
+        continue;
       }
+
+      const headingContainer = heading.closest("[data-hveid]") ?? heading;
+      const bodyContainer = element.closest(BODY_CONTAINER) ?? element;
+
+      results.push(headingContainer, bodyContainer);
     }
   }
-  return results;
+  return [...new Set(results)];
 }

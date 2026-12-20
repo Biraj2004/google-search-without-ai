@@ -3,8 +3,7 @@ export interface DetectionRule {
   readonly heading: string;
 }
 
-// The attribute and heading were observed together in Google All results.
-// Require both so an unrelated section with the same attribute stays visible.
+// Google may place the AI Overview heading outside its generated-content block.
 export const RULES: readonly DetectionRule[] = [
   { container: '[data-dvz-sf="aio"]', heading: "AI Overview" },
 ];
