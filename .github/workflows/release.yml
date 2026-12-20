@@ -2,8 +2,7 @@ name: Release extension
 
 on:
   push:
-    branches:
-      - "**"
+    branches: [master]
     paths:
       - "src/**"
       - "assets/logo.svg"
@@ -17,6 +16,7 @@ on:
       - "tsconfig.json"
       - "vitest.config.ts"
       - "eslint.config.mjs"
+      - ".github/workflows/release.yml"
       - "!**/*.md"
       - "!**/docs/**"
 

@@ -26,7 +26,9 @@ Verify the domain serves Google search, add it to `src/shared/google-domains.jso
 
 ## Release
 
-Code pushes to the default branch run the release workflow. Changes limited to Markdown files or documentation folders do not release. The workflow runs the checks, increments the patch version and builds both ZIPs with the commit summaries.
+The [release workflow](../.github/workflows/release.yml) runs on pushes to `master` that change extension source, manifests, build scripts, tests, project configuration, the extension logo sources or the release workflow itself. Changes limited to Markdown files, documentation folders or the website do not trigger a release. A push containing both documentation and qualifying code changes does trigger it.
+
+The workflow runs the checks, increments the patch version and builds both ZIPs with the commit summaries. The [Actions page](https://github.com/Biraj2004/google-search-without-ai/actions/workflows/release.yml) shows release runs separately from Pages deployments.
 
 The [v1.0.4 workflow run](https://github.com/Biraj2004/google-search-without-ai/actions/runs/50641670392) failed to push its tag with HTTP 403. The [v1.0.4 release](https://github.com/Biraj2004/google-search-without-ai/releases/tag/v1.0.4) was published manually with both packages. Automatic publication has not succeeded in the observed runs.
 

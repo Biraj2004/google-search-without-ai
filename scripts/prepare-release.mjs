@@ -95,6 +95,7 @@ const lines = git(
     "tsconfig.json",
     "vitest.config.ts",
     "eslint.config.mjs",
+    ".github/workflows/release.yml",
     ":(exclude,glob)**/*.md",
     ":(exclude,glob)**/docs/**",
   ],
