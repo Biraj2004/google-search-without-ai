@@ -1,6 +1,11 @@
 import { spawnSync } from "node:child_process";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
-import { nextVersion, releaseNotes } from "./release-utils.mjs";
+import {
+  compareVersions,
+  nextVersion,
+  parseVersion,
+  releaseNotes,
+} from "./release-utils.mjs";
 
 function git(args, optional = false) {
   const result = spawnSync("git", args, { encoding: "utf8" });
@@ -67,14 +72,33 @@ npm(["run", "package"]);
 npm(["run", "lint:firefox"]);
 if (!existing) git(["push", "origin", `HEAD:refs/tags/${tag}`]);
 
-const before = process.env.PUSH_BEFORE;
-const range =
-  before &&
-  /^[a-f0-9]{40}$/i.test(before) &&
-  !/^0+$/.test(before) &&
-  git(["cat-file", "-t", before], true) === "commit"
-    ? `${before}..${source}`
-    : source;
+const previousTag = tags
+  .map((candidate) => {
+    const version = candidate.startsWith("v")
+      ? parseVersion(candidate.slice(1))
+      : null;
+    if (!version) return null;
+
+    const subject = git(["show", "-s", "--format=%s", candidate], true);
+    const parents = git(["show", "-s", "--format=%P", candidate], true).split(
+      " ",
+    );
+    const releaseSource =
+      subject === `chore(release): ${candidate}` && parents.length === 1
+        ? parents[0]
+        : git(["rev-parse", `${candidate}^{commit}`], true);
+    if (
+      !releaseSource ||
+      releaseSource === source ||
+      git(["merge-base", releaseSource, source], true) !== releaseSource
+    ) {
+      return null;
+    }
+    return { candidate, version };
+  })
+  .filter(Boolean)
+  .sort((left, right) => compareVersions(right.version, left.version))[0];
+const range = previousTag ? `${previousTag.candidate}..${source}` : source;
 const lines = git(
   [
     "log",
@@ -86,16 +110,14 @@ const lines = git(
     "src",
     "assets/logo.svg",
     "assets/logo-off.svg",
-    "scripts",
+    "scripts/build.mjs",
+    "scripts/generate-manifest.mjs",
+    "scripts/icons.mjs",
+    "scripts/package.mjs",
     "manifest",
-    "tests",
     "package.json",
     "package-lock.json",
     "project.config.json",
-    "tsconfig.json",
-    "vitest.config.ts",
-    "eslint.config.mjs",
-    ".github/workflows/release.yml",
     ":(exclude,glob)**/*.md",
     ":(exclude,glob)**/docs/**",
   ],

@@ -5,18 +5,17 @@ on:
     branches: [master]
     paths:
       - "src/**"
+      - "!src/entry-server.tsx"
       - "assets/logo.svg"
       - "assets/logo-off.svg"
-      - "scripts/**"
+      - "scripts/build.mjs"
+      - "scripts/generate-manifest.mjs"
+      - "scripts/icons.mjs"
+      - "scripts/package.mjs"
       - "manifest/**"
-      - "tests/**"
       - "package.json"
       - "package-lock.json"
       - "project.config.json"
-      - "tsconfig.json"
-      - "vitest.config.ts"
-      - "eslint.config.mjs"
-      - ".github/workflows/release.yml"
       - "!**/*.md"
       - "!**/docs/**"
 
@@ -54,7 +53,6 @@ jobs:
         id: prepare
         env:
           SOURCE_SHA: ${{ github.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
         run: node scripts/prepare-release.mjs
 
       - name: Publish both packages
