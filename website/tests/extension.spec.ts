@@ -51,6 +51,18 @@ test("built Chromium extension hides only All and remembers its state", async ()
     await expect(overview).toBeHidden();
     await expect(overviewHeader).toBeHidden();
     await expect(page.getByRole("link", { name: "AI Mode" })).toBeVisible();
+    const nestedOverview = page.locator("#nested-overview-card");
+    await page.evaluate(() => {
+      const card = document.createElement("article");
+      card.id = "nested-overview-card";
+      card.className = "MjjYud";
+      card.style.minHeight = "480px";
+      card.innerHTML =
+        '<section data-dvz-sf="aio"><h2>AI Overview</h2><p>Nested overview</p></section>';
+      document.querySelector("#main")?.append(card);
+    });
+    await expect(nestedOverview).toBeHidden();
+    await expect(page.locator("#web-results")).toBeVisible();
     // Google can replace the entire results wrapper during navigation.
     await page.evaluate(() => {
       const wrapper = document.querySelector("#results-wrapper");

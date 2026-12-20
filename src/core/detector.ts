@@ -27,13 +27,13 @@ export function findOverviews(root: ParentNode): Element[] {
       const nestedHeading = Array.from(
         element.querySelectorAll(HEADING_SELECTOR),
       ).some((candidate) => candidate.textContent?.trim() === rule.heading);
+      const bodyContainer = element.closest(BODY_CONTAINER) ?? element;
       if (nestedHeading) {
-        results.push(element);
+        results.push(bodyContainer);
         continue;
       }
 
       const headingContainer = heading.closest("[data-hveid]") ?? heading;
-      const bodyContainer = element.closest(BODY_CONTAINER) ?? element;
 
       results.push(headingContainer, bodyContainer);
     }
