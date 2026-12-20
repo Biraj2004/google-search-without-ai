@@ -46,8 +46,10 @@ test("built Chromium extension hides only All and remembers its state", async ()
     const worker = await workerFor(context);
     const page = await context.newPage();
     await page.goto("https://www.google.com/search?q=plants");
-    const overview = page.locator('[data-dvz-sf="aio"]');
+    const overview = page.locator("#overview-content");
+    const overviewHeader = page.locator('[data-hveid="overview-header"]');
     await expect(overview).toBeHidden();
+    await expect(overviewHeader).toBeHidden();
     await expect(page.getByRole("link", { name: "AI Mode" })).toBeVisible();
     // Google can replace the entire results wrapper during navigation.
     await page.evaluate(() => {
@@ -62,7 +64,12 @@ test("built Chromium extension hides only All and remembers its state", async ()
       wrapper.replaceWith(replacement);
     });
     await expect(overview).toHaveAttribute("data-overview-off-hidden", "");
+    await expect(overviewHeader).toHaveAttribute(
+      "data-overview-off-hidden",
+      "",
+    );
     await expect(overview).toBeHidden();
+    await expect(overviewHeader).toBeHidden();
     await expect
       .poll(() =>
         worker.evaluate(() =>
@@ -78,6 +85,7 @@ test("built Chromium extension hides only All and remembers its state", async ()
       }),
     );
     await expect(overview).toBeVisible();
+    await expect(overviewHeader).toBeVisible();
     await expect
       .poll(() =>
         worker.evaluate(() =>
@@ -116,7 +124,7 @@ test("built Chromium extension hides only All and remembers its state", async ()
     await page.evaluate(() => {
       const section = document.createElement("section");
       section.innerHTML = "<h2>AI Overview</h2>";
-      document.querySelector("main")?.append(section);
+      document.querySelector("#main")?.append(section);
       section.setAttribute("data-dvz-sf", "aio");
     });
     await expect(page.locator("[data-dvz-sf='aio']").last()).toBeHidden();
@@ -132,7 +140,10 @@ test("built Chromium extension hides only All and remembers its state", async ()
     );
     const reopened = await context.newPage();
     await reopened.goto("https://www.google.com/search?q=plants");
-    await expect(reopened.locator('[data-dvz-sf="aio"]')).toBeVisible();
+    await expect(reopened.locator("#overview-content")).toBeVisible();
+    await expect(
+      reopened.locator('[data-hveid="overview-header"]'),
+    ).toBeVisible();
   } finally {
     await context?.close();
     await rm(profile, { recursive: true, force: true });
