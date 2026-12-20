@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#103c32"/>
   <svg x="72" y="70" width="118" height="118" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
-  <title id="title">Search AI Overview Off mark</title>
+  <title id="title">Search AI Suggestion Off mark</title>
   <desc id="desc">A custom AI monogram crossed by a mint diagonal on a deep green square.</desc>
   <rect x="3" y="3" width="94" height="94" rx="23" fill="#17483d"/>
   <g fill="#f4f5e9">
@@ -13,7 +13,7 @@
 </svg>
 
   <g fill="#f4f5e9" font-family="Arial, sans-serif">
-    <text x="72" y="310" font-size="58" font-weight="700">Search AI Overview Off</text>
+    <text x="72" y="310" font-size="58" font-weight="700">Search AI Suggestion Off</text>
     <text x="76" y="384" font-size="32" fill="#bbd9c8">Hide AI Overviews on Google Search</text>
   </g>
   <path d="M72 540 H1128" stroke="#93e2b6" stroke-width="4"/>

@@ -85,6 +85,9 @@ it("prepares versioned ZIPs, reuses a tag on retry, and increments the next rele
     ).version;
     const first = nextVersion(base, []);
     run(source, "0".repeat(40));
+    expect(await readFile(join(root, "outputs"), "utf8")).toContain(
+      `title=Google Search AI Suggestion Off [v${first}]`,
+    );
     git(["fetch", "--tags", "origin"]);
     expect(git(["--git-dir", remote, "tag", "--list"])).toBe(`v${first}`);
     expect(JSON.parse(git(["show", `v${first}:package.json`])).version).toBe(
@@ -99,7 +102,7 @@ it("prepares versioned ZIPs, reuses a tag on retry, and increments the next rele
       expect(
         (
           await readFile(
-            join(work, "artifacts", `search-ai-overview-off-${browser}.zip`),
+            join(work, "artifacts", `search-ai-suggestion-off-${browser}.zip`),
           )
         )
           .subarray(0, 2)

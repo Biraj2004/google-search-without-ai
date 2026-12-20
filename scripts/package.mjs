@@ -58,7 +58,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   await mkdir("artifacts", { recursive: true });
   for (const browser of ["chromium", "firefox"]) {
     await writeFile(
-      `artifacts/search-ai-overview-off-${browser}.zip`,
+      `artifacts/search-ai-suggestion-off-${browser}.zip`,
       zip(await files(`dist/${browser}`)),
     );
   }

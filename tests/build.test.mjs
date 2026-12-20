@@ -24,7 +24,7 @@ describe("build outputs", () => {
     const messages = await englishMessages();
     expect(chromium.name).toBe("__MSG_name__");
     expect(chromium.short_name).toBe("__MSG_shortName__");
-    expect(messages.name.message).toBe("Search AI Overview Off");
+    expect(messages.name.message).toBe("Search AI Suggestion Off");
     expect(messages.shortName.message).toBe("SearchAI Off");
     expect(messages.shortName.message.length).toBeLessThanOrEqual(12);
     await expect(generateManifest("unknown")).rejects.toThrow();

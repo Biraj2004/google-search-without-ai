@@ -87,7 +87,7 @@ await writeFile(
 );
 await writeFile(
   join(output, "llms.txt"),
-  `# Search AI Overview Off\n\n> A browser extension that hides matching AI Overviews on Google All results and leaves AI Mode available.\n\n## Documentation\n\n${pagePaths
+  `# Search AI Suggestion Off\n\n> A browser extension that hides matching AI Overviews on Google All results and leaves AI Mode available.\n\n## Documentation\n\n${pagePaths
     .filter((path) => path !== "/")
     .map((path) => `- [${pages[path].title}](${urlFor(path)})`)
     .join("\n")}\n`,

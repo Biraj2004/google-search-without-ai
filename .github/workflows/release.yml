@@ -62,8 +62,8 @@ jobs:
           RELEASE_TITLE: ${{ steps.prepare.outputs.title }}
         run: |
           if gh release view "$RELEASE_TAG" --json isDraft > /dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" artifacts/search-ai-overview-off-chromium.zip artifacts/search-ai-overview-off-firefox.zip --clobber
+            gh release upload "$RELEASE_TAG" artifacts/search-ai-suggestion-off-chromium.zip artifacts/search-ai-suggestion-off-firefox.zip --clobber
             gh release edit "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes-file artifacts/release-notes.md --draft=false
           else
-            gh release create "$RELEASE_TAG" artifacts/search-ai-overview-off-chromium.zip artifacts/search-ai-overview-off-firefox.zip --verify-tag --title "$RELEASE_TITLE" --notes-file artifacts/release-notes.md
+            gh release create "$RELEASE_TAG" artifacts/search-ai-suggestion-off-chromium.zip artifacts/search-ai-suggestion-off-firefox.zip --verify-tag --title "$RELEASE_TITLE" --notes-file artifacts/release-notes.md
           fi

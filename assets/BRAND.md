@@ -1,8 +1,8 @@
-# Search AI Overview Off brand
+# Search AI Suggestion Off brand
 
 The mark pairs a custom AI monogram with a diagonal stroke to represent the overview toggle. Use the green mark for the default ON state and the grey mark for OFF. The square mark is designed for toolbar sizes. The monogram uses vector paths so it stays consistent without a font.
 
-The full product name is Search AI Overview Off. The browser toolbar short name is SearchAI Off. Use the full name in documentation and other visible text.
+The project name is Google Search AI Suggestion Off. The extension name is Search AI Suggestion Off and the browser toolbar short name is SearchAI Off. Release titles use the project name followed by the version in square brackets.
 
 ## Sources
 
@@ -23,4 +23,4 @@ Keep the mark square, preserve its proportions and leave clear space around it. 
 | `#f4f5e9` | Light artwork background         |
 | `#39775e` | Green accents                    |
 
-The artwork is original to Search AI Overview Off and distributed under the project’s [MIT License](../LICENSE).
+The artwork is original to Search AI Suggestion Off and distributed under the project’s [MIT License](../LICENSE).

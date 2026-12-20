@@ -7,34 +7,34 @@ export const siteUrl = "https://biraj2004.github.io/google-search-without-ai/";
 
 export const pages = {
   "/": {
-    title: "Search AI Overview Off | Browser extension",
+    title: "Search AI Suggestion Off | Browser extension",
     description:
       "Hide AI Overviews on Google All results with one toolbar click. Explore the extension, its privacy practices and installation guide.",
   },
   "/guide/": {
-    title: "Installation and usage | Search AI Overview Off",
+    title: "Installation and usage | Search AI Suggestion Off",
     description:
-      "Learn how to install Search AI Overview Off, use its toolbar toggle and keep Google AI Mode available.",
+      "Learn how to install Search AI Suggestion Off, use its toolbar toggle and keep Google AI Mode available.",
   },
   "/faq/": {
-    title: "Frequently asked questions | Search AI Overview Off",
+    title: "Frequently asked questions | Search AI Suggestion Off",
     description:
-      "Answers about AI Mode, supported browsers, local settings, Google layouts and Search AI Overview Off privacy.",
+      "Answers about AI Mode, supported browsers, local settings, Google layouts and Search AI Suggestion Off privacy.",
   },
   "/privacy/": {
-    title: "Privacy | Search AI Overview Off",
+    title: "Privacy | Search AI Suggestion Off",
     description:
-      "What Search AI Overview Off reads and stores locally, what it never sends, and how this documentation website is hosted.",
+      "What Search AI Suggestion Off reads and stores locally, what it never sends, and how this documentation website is hosted.",
   },
   "/terms/": {
-    title: "Terms of use | Search AI Overview Off",
+    title: "Terms of use | Search AI Suggestion Off",
     description:
       "Read the terms for using this open-source extension and its documentation.",
   },
   "/credits/": {
-    title: "Credits and license | Search AI Overview Off",
+    title: "Credits and license | Search AI Suggestion Off",
     description:
-      "Project attribution, the MIT license and credits for the tools and artwork used by Search AI Overview Off.",
+      "Project attribution, the MIT license and credits for the tools and artwork used by Search AI Suggestion Off.",
   },
 } as const;
 
@@ -43,7 +43,7 @@ export const pagePaths = Object.keys(pages) as PagePath[];
 
 export const questions = [
   {
-    question: "What does Search AI Overview Off hide?",
+    question: "What does Search AI Suggestion Off hide?",
     answer:
       "It hides a matching AI Overview container on supported Google All results. Ordinary search results and other search tabs remain available.",
   },

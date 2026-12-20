@@ -363,7 +363,7 @@ function Privacy() {
     <>
       <h1>Privacy</h1>
       <p className="lead">
-        Search AI Overview Off does not collect or transmit personal data.
+        Search AI Suggestion Off does not collect or transmit personal data.
       </p>
       <h2>Extension data</h2>
       <p>
@@ -422,8 +422,9 @@ function Terms() {
       </p>
       <h2>Independent project</h2>
       <p>
-        Search AI Overview Off is not affiliated with, endorsed by or sponsored
-        by Google. Google and Google Search are trademarks of Google LLC.
+        Search AI Suggestion Off is not affiliated with, endorsed by or
+        sponsored by Google. Google and Google Search are trademarks of Google
+        LLC.
       </p>
     </>
   );
@@ -434,7 +435,7 @@ function Credits() {
     <>
       <h1>Credits and license</h1>
       <p className="lead">
-        Search AI Overview Off is an open-source project by{" "}
+        Search AI Suggestion Off is an open-source project by{" "}
         <ExternalLink to="https://github.com/Biraj2004">
           Biraj Sarkar
         </ExternalLink>

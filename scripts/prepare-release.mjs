@@ -114,7 +114,7 @@ const config = JSON.parse(await readFile("project.config.json", "utf8"));
 if (process.env.GITHUB_OUTPUT) {
   await appendFile(
     process.env.GITHUB_OUTPUT,
-    `tag=${tag}\ntitle=${config.name} ${tag}\n`,
+    `tag=${tag}\ntitle=${config.fullName} [${tag}]\n`,
   );
 }
 console.log(`Prepared ${tag}`);

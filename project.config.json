@@ -1,5 +1,6 @@
 {
-  "name": "Search AI Overview Off",
+  "name": "Search AI Suggestion Off",
+  "fullName": "Google Search AI Suggestion Off",
   "shortName": "SearchAI Off",
   "description": "Hide AI Overviews on Google All results while keeping AI Mode available.",
   "firefoxId": "@overview-off.biraj-sarkar"

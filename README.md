@@ -1,11 +1,11 @@
-<p align="center"><img src="assets/logo.svg" width="96" height="96" alt="Search AI Overview Off logo"></p>
-<h1 align="center">Google Search AI Overview Off</h1>
+<p align="center"><img src="assets/logo.svg" width="96" height="96" alt="Search AI Suggestion Off logo"></p>
+<h1 align="center">Google Search AI Suggestion Off</h1>
 <p align="center">Hide AI Overviews on Google All results with one toolbar click.</p>
 <p align="center"><a href="https://biraj2004.github.io/google-search-without-ai/">Documentation</a> · <a href="https://github.com/Biraj2004/google-search-without-ai/releases">Releases</a> · <a href="https://github.com/Biraj2004/google-search-without-ai/issues">Support</a> · <a href="LICENSE">MIT License</a></p>
 
 ## What it does
 
-Google Search AI Overview Off hides matching AI Overview containers on supported Google All results. AI Mode and other search tabs remain available. The extension starts ON. Click its toolbar icon to switch OFF and click again to switch ON. The grey icon and OFF badge show the disabled state.
+Google Search AI Suggestion Off hides matching AI Overview containers on supported Google All results. AI Mode and other search tabs remain available. The extension starts ON. Click its toolbar icon to switch OFF and click again to switch ON. The grey icon and OFF badge show the disabled state.
 
 The extension keeps matching elements in the page so they can be restored. It leaves unfamiliar layouts visible.
 
@@ -62,6 +62,6 @@ The [v1.0.4 release](https://github.com/Biraj2004/google-search-without-ai/relea
 
 ## License and credits
 
-Search AI Overview Off is developed by [Biraj Sarkar](https://github.com/Biraj2004) and distributed under the [MIT License](LICENSE). The crossed AI mark, icons and diagrams are original project artwork. The [credits page](https://biraj2004.github.io/google-search-without-ai/credits/) lists website tools and design references.
+Search AI Suggestion Off is developed by [Biraj Sarkar](https://github.com/Biraj2004) and distributed under the [MIT License](LICENSE). The crossed AI mark, icons and diagrams are original project artwork. The [credits page](https://biraj2004.github.io/google-search-without-ai/credits/) lists website tools and design references.
 
-Search AI Overview Off is independent and is not affiliated with, endorsed by or sponsored by Google. Google and Google Search are trademarks of Google LLC.
+Search AI Suggestion Off is independent and is not affiliated with, endorsed by or sponsored by Google. Google and Google Search are trademarks of Google LLC.
