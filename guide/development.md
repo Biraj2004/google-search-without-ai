@@ -26,7 +26,11 @@ Verify the domain serves Google search, add it to `src/shared/google-domains.jso
 
 ## Release
 
-Update the version in `package.json` and the changelog, run the checks above, then create the packages. Inspect both builds in their browsers before submitting to a store. Tag releases with `vMAJOR.MINOR.PATCH`.
+Code pushes to the default branch run the release workflow. Changes limited to Markdown files or documentation folders do not release. The workflow runs the checks, increments the patch version, builds both ZIPs and publishes a GitHub release with the commit summaries.
+
+The version change is committed on the release tag. The default branch keeps its base version. The next release uses the highest version tag or the package version, whichever is newer. For a major or minor change, update the base version in `package.json` and `package-lock.json` before pushing. The next release increments that base patch.
+
+Each push produces one release, including pushes containing multiple commits. The workflow queues overlapping runs and reuses the version tag when retrying a run after the tag was created. A GitHub release must be published successfully for the ZIPs to appear on the releases page.
 
 ## Safari
 
