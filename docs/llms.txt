@@ -1,4 +1,4 @@
-# Overview Off
+# Google Search AI Overview Off
 
 > A browser extension that hides matching AI Overviews on Google All results and leaves AI Mode available.
 

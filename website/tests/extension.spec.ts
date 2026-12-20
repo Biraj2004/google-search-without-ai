@@ -82,6 +82,30 @@ test("built Chromium extension hides only All and remembers its state", async ()
       await page.goto(`https://www.google.com/search?q=plants&${mode}`);
       await expect(overview).toBeVisible();
     }
+    // A Google tab can change modes without loading a new document.
+    await page.evaluate(() => {
+      history.pushState(null, "", "/search?q=plants");
+      document.body.append(document.createElement("div"));
+    });
+    await expect(overview).toBeHidden();
+    await page.evaluate(() => {
+      history.pushState(null, "", "/search?q=plants&udm=50");
+      document.body.append(document.createElement("div"));
+    });
+    await expect(overview).toBeVisible();
+    await page.evaluate(() => {
+      history.pushState(null, "", "/search?q=plants");
+      document.body.append(document.createElement("div"));
+    });
+    await expect(overview).toBeHidden();
+    // An overview can arrive after its container is rendered.
+    await page.evaluate(() => {
+      const section = document.createElement("section");
+      section.innerHTML = "<h2>AI Overview</h2>";
+      document.querySelector("main")?.append(section);
+      section.setAttribute("data-dvz-sf", "aio");
+    });
+    await expect(page.locator("[data-dvz-sf='aio']").last()).toBeHidden();
     await worker.evaluate(() =>
       (globalThis as unknown as ChromeWorker).chrome.storage.local.set({
         enabled: false,

@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="96" height="96" alt="Overview Off logo"></p>
+<p align="center"><img src="assets/logo.svg" width="96" height="96" alt="Google Search AI Overview Off logo"></p>
 <h1 align="center">Google Search AI Overview Off</h1>
 <p align="center">Hide AI Overviews on Google All results with one toolbar click.</p>
 <p align="center"><a href="https://biraj2004.github.io/google-search-without-ai/">Documentation</a> · <a href="https://github.com/Biraj2004/google-search-without-ai/releases">Releases</a> · <a href="https://github.com/Biraj2004/google-search-without-ai/issues">Support</a> · <a href="LICENSE">MIT License</a></p>
@@ -60,6 +60,6 @@ Code changes pushed to the default branch trigger the release workflow. It valid
 
 ## License and credits
 
-Overview Off is by Biraj Sarkar and is distributed under the [MIT License](LICENSE). The eye mark, icons and diagrams are original project artwork. The [credits page](https://biraj2004.github.io/google-search-without-ai/credits/) lists website tools and design references.
+Overview Off is by Biraj Sarkar and is distributed under the [MIT License](LICENSE). The crossed AI mark, icons and diagrams are original project artwork. The [credits page](https://biraj2004.github.io/google-search-without-ai/credits/) lists website tools and design references.
 
 Overview Off is independent and is not affiliated with, endorsed by or sponsored by Google. Google and Google Search are trademarks of Google LLC.

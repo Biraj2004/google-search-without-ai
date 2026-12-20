@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -16,7 +16,14 @@ import {
   MotionConfig,
   useReducedMotion,
 } from "motion/react";
-import { brand, href, questions, repository, type PagePath } from "./site-data";
+import {
+  brand,
+  href,
+  productName,
+  questions,
+  repository,
+  type PagePath,
+} from "./site-data";
 
 const base = import.meta.env.BASE_URL;
 const nav = [
@@ -52,49 +59,88 @@ function Brand() {
   );
 }
 
+function Navigation({
+  path,
+  mobile = false,
+}: {
+  path: PagePath;
+  mobile?: boolean;
+}) {
+  return (
+    <nav
+      className={mobile ? "site-nav mobile-nav" : "site-nav desktop-nav"}
+      aria-label="Main navigation"
+    >
+      {nav.map(([to, label]) => (
+        <a
+          key={to}
+          href={href(to, base)}
+          aria-current={path === to ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))}
+      <ExternalLink className="nav-repo" to={repository}>
+        GitHub
+      </ExternalLink>
+    </nav>
+  );
+}
+
 function Header({ path }: { path: PagePath }) {
-  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    if (!open) return;
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    const details = menu.current;
+    if (!details) return;
+    const close = () => {
+      details.open = false;
     };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [open]);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && details.open) {
+        close();
+        details.querySelector("summary")?.focus();
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && !details.contains(event.target))
+        close();
+    };
+    const desktop = window.matchMedia("(min-width: 561px)");
+    const onWidth = () => {
+      if (desktop.matches) close();
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    desktop.addEventListener("change", onWidth);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+      desktop.removeEventListener("change", onWidth);
+    };
+  }, []);
   return (
     <header className="site-header">
       <div className="header-inner wrap">
         <Brand />
-        <button
-          className="menu-button"
-          type="button"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          onClick={() => setOpen(!open)}
+        <Navigation path={path} />
+        <details
+          className="mobile-navigation"
+          ref={menu}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              event.currentTarget.open = false;
+          }}
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a"))
+              event.currentTarget.open = false;
+          }}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-        <nav
-          id="site-nav"
-          className={open ? "site-nav open" : "site-nav"}
-          aria-label="Main navigation"
-        >
-          {nav.map(([to, label]) => (
-            <a
-              key={to}
-              href={href(to, base)}
-              aria-current={path === to ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </a>
-          ))}
-          <ExternalLink className="nav-repo" to={repository}>
-            GitHub
-          </ExternalLink>
-        </nav>
+          <summary className="menu-button" aria-label="Navigation">
+            <Menu className="menu-open-icon" size={22} aria-hidden="true" />
+            <X className="menu-close-icon" size={22} aria-hidden="true" />
+          </summary>
+          <Navigation path={path} mobile />
+        </details>
       </div>
     </header>
   );
@@ -399,8 +445,8 @@ function Credits() {
       </p>
       <h2>Project artwork</h2>
       <p>
-        The eye mark, toolbar icons and diagrams are original project artwork.
-        The project source and artwork are distributed under the{" "}
+        The crossed AI mark, toolbar icons and diagrams are original project
+        artwork. The project source and artwork are distributed under the{" "}
         <ExternalLink to={`${repository}/blob/master/LICENSE`}>
           MIT License
         </ExternalLink>
@@ -502,24 +548,31 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-inner">
-        <div>
+        <div className="footer-brand">
           <Brand />
-          <p>Open source under the MIT License.</p>
+          <p className="footer-product">{productName}</p>
+          <p>Open-source browser extension for Google All results.</p>
         </div>
-        <nav aria-label="Footer navigation">
-          {(
-            [
-              ["/privacy/", "Privacy"],
-              ["/terms/", "Terms"],
-              ["/credits/", "Credits"],
-            ] as const
-          ).map(([to, label]) => (
-            <a key={to} href={href(to, base)}>
-              {label}
-            </a>
-          ))}
+        <nav className="footer-links" aria-label="Explore documentation">
+          <h2>Documentation</h2>
+          <a href={href("/guide/", base)}>Installation and usage</a>
+          <a href={href("/faq/", base)}>Frequently asked questions</a>
+          <ExternalLink to={`${repository}/releases`}>Releases</ExternalLink>
+        </nav>
+        <nav className="footer-links" aria-label="Project information">
+          <h2>Project</h2>
+          <a href={href("/privacy/", base)}>Privacy</a>
+          <a href={href("/terms/", base)}>Terms of use</a>
+          <a href={href("/credits/", base)}>Credits</a>
           <ExternalLink to={repository}>GitHub</ExternalLink>
         </nav>
+      </div>
+      <div className="wrap footer-bottom">
+        <span>By Biraj Sarkar</span>
+        <ExternalLink to={`${repository}/blob/master/LICENSE`}>
+          MIT License
+        </ExternalLink>
+        <span>Google and Google Search are trademarks of Google LLC.</span>
       </div>
     </footer>
   );

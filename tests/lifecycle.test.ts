@@ -84,7 +84,7 @@ describe("content lifecycle", () => {
       expect(document.querySelector(`[${MARKER}]`)).not.toBeNull(),
     );
   });
-  it("does not initialize on AI Mode", async () => {
+  it("leaves AI Mode content and settings unchanged", async () => {
     history.replaceState(null, "", "/search?q=plants&udm=50");
     const { api, changed } = makeApi();
     vi.stubGlobal("browser", api);

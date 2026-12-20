@@ -62,13 +62,15 @@ test("mobile navigation, keyboard dismissal and history work", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  const menu = page.getByRole("button", { name: "Open navigation" });
+  const details = page.locator(".mobile-navigation");
+  const menu = details.locator("summary");
   await menu.click();
   await expect(
     page.getByRole("navigation", { name: "Main navigation" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(details).toHaveJSProperty("open", false);
+  await expect(menu).toBeFocused();
   await menu.click();
   await page
     .getByRole("navigation", { name: "Main navigation" })
@@ -85,6 +87,57 @@ test("mobile navigation, keyboard dismissal and history work", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Hide AI Overviews on Google Search.",
   );
+});
+
+test("sticky header clears anchors and footer links work at mobile and desktop sizes", async ({
+  page,
+}) => {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./");
+    await page.getByRole("link", { name: "How it works" }).click();
+    const header = await page.locator(".site-header").boundingBox();
+    const section = await page.locator("#how-it-works").boundingBox();
+    expect(header?.y).toBe(0);
+    expect(section?.y).toBeGreaterThan(header!.height);
+    const footer = page.getByRole("contentinfo");
+    await footer.scrollIntoViewIfNeeded();
+    if (width === 390 || width === 1440) {
+      await footer.screenshot({
+        path: `website/test-results/footer-${width}.png`,
+      });
+    }
+    expect((await page.locator(".site-header").boundingBox())?.y).toBe(0);
+    await expect(
+      footer.getByRole("link", { name: "Terms of use" }),
+    ).toBeVisible();
+    await expect(
+      footer.getByRole("link", { name: "Installation and usage" }),
+    ).toHaveAttribute("href", /guide\/$/);
+    await footer.getByRole("link", { name: "Terms of use" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Terms of use",
+    );
+  }
+});
+
+test("mobile navigation works without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:4173/google-search-without-ai/");
+  await page.locator(".mobile-navigation summary").click();
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "FAQ" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Frequently asked questions",
+  );
+  await context.close();
 });
 
 test("documentation is available without JavaScript and has page metadata", async ({

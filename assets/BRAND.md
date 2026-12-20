@@ -1,6 +1,8 @@
-# Overview Off brand
+# Google Search AI Overview Off brand
 
-The mark pairs an eye with a diagonal stroke to represent the overview toggle. Use the green mark for the default ON state and the grey mark for OFF. The square mark stays recognizable at toolbar sizes.
+The mark pairs a custom AI monogram with a diagonal stroke to represent the overview toggle. Use the green mark for the default ON state and the grey mark for OFF. The square mark is designed for toolbar sizes. The monogram uses vector paths so it stays consistent without a font.
+
+The full product name is Google Search AI Overview Off. Use Overview Off as the short name where space is limited.
 
 ## Sources
 
@@ -10,7 +12,7 @@ The mark pairs an eye with a diagonal stroke to represent the overview toggle. U
 - [social.svg](social.svg) and [social.png](social.png) provide the website sharing image.
 - [Chrome artwork](../store/chrome/) includes the promotional tiles.
 
-Keep the mark square, preserve its proportions and leave clear space around it. Use the supplied artwork instead of adding lettering to the icon.
+Keep the mark square, preserve its proportions and leave clear space around it. Use the supplied artwork and its built-in AI lettering.
 
 ## Palette
 

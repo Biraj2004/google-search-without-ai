@@ -1,13 +1,14 @@
 import config from "../../project.config.json";
 
-export const brand = config.name;
+export const brand = config.shortName;
+export const productName = config.name;
 export const repository =
   "https://github.com/Biraj2004/google-search-without-ai";
 export const siteUrl = "https://biraj2004.github.io/google-search-without-ai/";
 
 export const pages = {
   "/": {
-    title: "Overview Off | Hide AI Overviews on Google Search",
+    title: "Google Search AI Overview Off | Browser extension",
     description:
       "Hide AI Overviews on Google All results with one toolbar click. Explore the extension, its privacy practices and installation guide.",
   },

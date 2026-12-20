@@ -38,6 +38,7 @@ export async function englishMessages() {
   const config = await json("../project.config.json");
   return {
     name: { message: config.name },
+    shortName: { message: config.shortName },
     description: { message: config.description },
     actionTitle: { message: `${config.name}: ON, click to turn off` },
   };

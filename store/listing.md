@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-**Name:** Overview Off
+**Name:** Google Search AI Overview Off
 
 **Short description:** Hide AI Overviews on Google All results while keeping AI Mode available.
 

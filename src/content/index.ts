@@ -1,6 +1,6 @@
 import { findOverviews } from "../core/detector";
 import { ensureStyle, hide, MARKER, unhide } from "../core/hider";
-import { isAllResults } from "../core/mode";
+import { isAllResults, isGoogleSearch } from "../core/mode";
 import { decodeState, readState } from "../core/state";
 import { extensionApi } from "../platform/api";
 import { STATE_KEY } from "../shared/constants";
@@ -11,14 +11,28 @@ function start(): void {
   let enabled = false;
   let frame: number | undefined;
   let revision = 0;
-  const observer = new MutationObserver(schedule);
+  let inAllResults = true;
+  let lastUrl = location.href;
+  const observer = new MutationObserver(() => {
+    const changed = lastUrl !== location.href;
+    lastUrl = location.href;
+    if (inAllResults || (changed && isAllResults(lastUrl))) schedule();
+  });
 
   function scan(): void {
     frame = undefined;
     try {
-      if (!enabled || !isAllResults(location.href)) {
+      if (!enabled) {
         observer.disconnect();
         unhide(document);
+        return;
+      }
+      inAllResults = isAllResults(location.href);
+      if (!inAllResults) {
+        observer.disconnect();
+        unhide(document);
+        // Keep watching for a same-document return to All results.
+        observer.observe(document, { childList: true, subtree: true });
         return;
       }
       ensureStyle(document);
@@ -34,6 +48,8 @@ function start(): void {
       observer.observe(results?.parentElement ?? document, {
         childList: true,
         characterData: true,
+        attributes: true,
+        attributeFilter: ["data-dvz-sf", "role", "id"],
         subtree: true,
       });
     } catch {
@@ -74,9 +90,32 @@ function start(): void {
     .catch(() => apply(false));
 }
 
-// An AI Mode document exits before registering listeners or changing the DOM.
+function startWhenAllResults(): void {
+  if (!isGoogleSearch(location.href)) return;
+  if (isAllResults(location.href)) {
+    start();
+    return;
+  }
+  // Google can switch tabs in the same document. Wait without changing the page.
+  let lastUrl = location.href;
+  const waiting = new MutationObserver(() => {
+    if (lastUrl === location.href) return;
+    lastUrl = location.href;
+    check();
+  });
+  function check(): void {
+    lastUrl = location.href;
+    if (!isAllResults(location.href)) return;
+    waiting.disconnect();
+    removeEventListener("popstate", check);
+    start();
+  }
+  waiting.observe(document, { childList: true, subtree: true });
+  addEventListener("popstate", check);
+}
+
 try {
-  start();
+  startWhenAllResults();
 } catch {
   /* Leave the page unchanged if initialization fails. */
 }

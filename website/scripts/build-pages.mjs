@@ -68,7 +68,7 @@ for (const path of pagePaths) {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${JSON.stringify(structured(path)).replaceAll("<", "\\u003c")}</script>`;
   const html = template
-    .replace(/<title>Overview Off<\/title>/, "")
+    .replace(/<title>[^<]*<\/title>/, "")
     .replace("<!-- page-meta -->", meta)
     .replace("<!-- app-html -->", render(path))
     .replace(/[ \t]+(?=\r?\n)/g, "");
@@ -87,7 +87,7 @@ await writeFile(
 );
 await writeFile(
   join(output, "llms.txt"),
-  `# Overview Off\n\n> A browser extension that hides matching AI Overviews on Google All results and leaves AI Mode available.\n\n## Documentation\n\n${pagePaths
+  `# Google Search AI Overview Off\n\n> A browser extension that hides matching AI Overviews on Google All results and leaves AI Mode available.\n\n## Documentation\n\n${pagePaths
     .filter((path) => path !== "/")
     .map((path) => `- [${pages[path].title}](${urlFor(path)})`)
     .join("\n")}\n`,

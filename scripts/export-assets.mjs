@@ -9,7 +9,8 @@ const escapeXml = (value) =>
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
-const name = escapeXml(config.name);
+const name = escapeXml(config.shortName);
+const fullName = escapeXml(config.name);
 const mark = (x, y, size) =>
   logo.replace(
     "<svg ",
@@ -66,7 +67,7 @@ const social = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630
   <rect width="1200" height="630" fill="#103c32"/>
   ${mark(72, 70, 118)}
   <g fill="#f4f5e9" font-family="Arial, sans-serif">
-    <text x="72" y="310" font-size="72" font-weight="700">${name}</text>
+    <text x="72" y="310" font-size="58" font-weight="700">${fullName}</text>
     <text x="76" y="384" font-size="32" fill="#bbd9c8">Hide AI Overviews on Google Search</text>
   </g>
   <path d="M72 540 H1128" stroke="#93e2b6" stroke-width="4"/>
