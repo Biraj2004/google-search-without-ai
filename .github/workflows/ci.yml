@@ -1,28 +1,40 @@
-name: Validate documentation website
+name: Continuous integration
 
 on:
   push:
+    branches: [master]
     paths:
-      - "website/**"
-      - "assets/**"
       - "src/**"
+      - "tests/**"
       - "scripts/**"
       - "manifest/**"
-      - "project.config.json"
+      - "assets/**"
+      - "website/**"
+      - "docs/**"
       - "package.json"
       - "package-lock.json"
-      - "!.github/**"
+      - "project.config.json"
+      - "tsconfig.json"
+      - "vitest.config.ts"
+      - "eslint.config.mjs"
+      - ".github/workflows/ci.yml"
       - "!**/*.md"
   pull_request:
     paths:
-      - "website/**"
-      - "assets/**"
       - "src/**"
+      - "tests/**"
       - "scripts/**"
       - "manifest/**"
-      - "project.config.json"
+      - "assets/**"
+      - "website/**"
+      - "docs/**"
       - "package.json"
       - "package-lock.json"
+      - "project.config.json"
+      - "tsconfig.json"
+      - "vitest.config.ts"
+      - "eslint.config.mjs"
+      - ".github/workflows/ci.yml"
       - "!**/*.md"
 
 jobs:
@@ -39,9 +51,14 @@ jobs:
         run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Check types and browser behavior
+      - name: Validate extension and website
         run: |
+          npm run lint
+          npm run typecheck
+          npm test
           npm run site:typecheck
           npm run site:test
+          npm run package
+          npm run lint:firefox
       - name: Check generated pages
         run: test -z "$(git status --porcelain -- docs)" || (git status --short -- docs && exit 1)

@@ -28,6 +28,8 @@ The build copies generated files into `docs/` for GitHub Pages. Commit the gener
 
 Configure GitHub Pages to serve the default branch's `/docs` directory. The project base path and canonical URL are configured for `Biraj2004/google-search-without-ai`. Update `website/vite.config.ts` and `website/src/site-data.ts` if the repository moves.
 
+The repository uses three workflows. GitHub Pages publishes the committed `docs/` output, the extension release workflow builds the browser packages, and continuous integration checks both the extension and website. GitHub Pages may display several jobs for its automated workflow. Markdown-only changes do not run extension releases.
+
 ## Content and artwork
 
 Edit page content in `src/App.tsx`, metadata and FAQ answers in `src/site-data.ts`, and styles in `src/styles.css`. The build generates canonical links, structured data, a sitemap, robots.txt, llms.txt and license notices for bundled packages.
