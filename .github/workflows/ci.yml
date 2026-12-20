@@ -18,6 +18,8 @@ on:
       - "vitest.config.ts"
       - "eslint.config.mjs"
       - ".github/workflows/ci.yml"
+      - ".github/workflows/release.yml"
+      - ".github/workflows/pages.yml"
       - "!**/*.md"
   pull_request:
     paths:
@@ -35,6 +37,8 @@ on:
       - "vitest.config.ts"
       - "eslint.config.mjs"
       - ".github/workflows/ci.yml"
+      - ".github/workflows/release.yml"
+      - ".github/workflows/pages.yml"
       - "!**/*.md"
 
 jobs:

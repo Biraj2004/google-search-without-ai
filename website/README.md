@@ -26,11 +26,9 @@ npm run site:preview
 
 The build copies generated files into `docs/` for GitHub Pages. Commit the generated files with changes to the site. The build only replaces files listed in `docs/.site-files.json`.
 
-Configure GitHub Pages to serve the default branch's `/docs` directory. The project base path and canonical URL are configured for `Biraj2004/google-search-without-ai`. Update `website/vite.config.ts` and `website/src/site-data.ts` if the repository moves.
+Configure GitHub Pages to use **GitHub Actions** as its source. The Pages workflow deploys the committed `docs/` output from the default branch. The project base path and canonical URL are configured for `Biraj2004/google-search-without-ai`. Update `website/vite.config.ts` and `website/src/site-data.ts` if the repository moves.
 
-The repository uses three workflows. GitHub Pages publishes the committed `docs/` output, the extension release workflow builds the browser packages, and continuous integration checks both the extension and website. GitHub Pages may display several jobs for its automated workflow. Markdown-only changes do not run extension releases.
-
-The native Pages workflow displays its build, deploy and build-status reporting jobs separately in commit checks. They belong to the same Pages deployment workflow.
+The repository uses three workflows: continuous integration validates the extension and website, the release workflow builds and publishes browser packages, and the Pages workflow deploys the committed website. Pages deployment is a single job, so it appears as one check. Markdown-only changes do not run extension releases.
 
 ## Content and artwork
 
